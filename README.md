@@ -27,9 +27,9 @@
 
 ![LogcatOn: logcat filtered to one app, with a crash highlighted in the stream and the issues tray](assets/readme/hero.webp)
 
-| 🎯 Pick your app | 🚨 See the crash first | 🧰 Everything at hand |
+| 🎯 Only your app | 🚨 See the crash first | 🧰 Everything at hand |
 |---|---|---|
-| Only your app's lines stay, even across restarts. | Crashes and ANRs light up as they happen. One click jumps to the line. | Search, bookmarks, device tools and a performance monitor. No Android SDK needed. |
+| Everything else drops out, even when the app restarts. | Crashes and ANRs light up as they happen. One click jumps to the line. | Search, bookmarks, device tools and a performance monitor. No Android SDK needed. |
 
 <br>
 
