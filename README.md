@@ -69,7 +69,7 @@ Drag and drop an APK, AAB or XAPK to install it, take screenshots, type into the
 - **Device**: drag-and-drop install · launch / stop / uninstall · screenshots · text input · clipboard · performance monitor
 - **Files**: open any `adb logcat -v` format · save filtered or raw
 - **Share**: Session Capsules (one `.logcaton` file per investigation) · Agent Port (live logs for AI assistants over MCP)
-- **Look**: dark / light themes · English / Korean
+- **Look**: dark / light themes · show, hide or compact columns · English / Korean
 
 ## Install
 
