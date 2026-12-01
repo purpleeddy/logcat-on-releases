@@ -63,29 +63,17 @@ Install APK / AAB / XAPK by drag and drop, then launch, force-stop or uninstall 
 
 ### Share and automate
 
-**Session Capsules** package logs, bookmarks, filters, signals and device details into one `.logcaton` file that a teammate can open as is. **Agent Port** connects an AI coding assistant to your live logs, crashes and metrics over MCP, and it can take you straight to the relevant line.
+- **Session Capsules**: save an investigation as a single `.logcaton` file
+- **Agent Port**: connect your AI coding assistant to live logs over MCP
 
 ## All features
 
-| | |
-|---|---|
-| **Auto package filter** | Only the chosen app's PID/TID lines pass, and the filter re-binds when the app restarts |
-| **Signals** | 32+ built-in patterns plus custom ones, shown in the gutter, inline pills, minimap and issues tray |
-| **Crash Triage** | Likely cause, key stack frame and next steps for each crash |
-| **Retrace** | Deobfuscates R8/ProGuard stack traces with `mapping.txt` |
-| **Copy crash report** | Right-click a crash to copy the device info, versions and full stack trace |
-| **Search & filters** | Multi-field filters, level toggles, `AND`/`OR`/`-exclude`, regex presets |
-| **Jump to time** | Go to a device timestamp or filter by time range |
-| **Line detail** | Readable JSON, stack trace, XML and URL formatting |
-| **Bookmarks & notes** | One-key toggle, color tags, jump cycling, export |
-| **Large sessions** | Up to 1M lines in a ring buffer, and only the visible rows are rendered |
-| **File mode** | Open `.log` / `.txt` saved by `adb logcat` in any `-v` format, and save filtered or raw logs |
-| **Device Control** | Screenshots, text input and two-way clipboard |
-| **App management** | Drag-and-drop install, plus launch, force-stop and uninstall |
-| **Performance monitor** | CPU, memory, jank and cold-start times on a signal timeline |
-| **Session Capsules** | One shareable `.logcaton` file per investigation |
-| **Agent Port** | MCP bridge for AI coding assistants |
-| **Look & language** | Dark and light themes, English and Korean UI |
+- **Filter**: auto package filter · multi-field filters · `AND` `OR` `-exclude` · regex · jump to time
+- **Crashes**: 32+ signals plus custom ones · Crash Triage · Retrace · copy crash report
+- **Read**: line detail (JSON, stack, XML, URL) · tag colors · bookmarks & notes · 1M-line sessions
+- **Device**: drag-and-drop install · launch / stop / uninstall · screenshots · text input · clipboard · performance monitor
+- **Files**: open any `adb logcat -v` format · save filtered or raw
+- **Look**: dark / light themes · English / Korean
 
 ## Install
 
