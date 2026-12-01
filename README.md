@@ -25,109 +25,102 @@
   <a href="https://github.com/purpleeddy/logcat-on-releases/issues/new/choose">Report an issue</a>
 </p>
 
-![LogcatOn main window](assets/screenshot-hero.jpg)
+![LogcatOn — live logcat filtered to a single app, with crash signals on the gutter and minimap](assets/readme/hero.webp)
 
-## Why LogcatOn?
+| 🎯 Pick your app | 🚨 See the crash first | 🧰 Everything at hand |
+|---|---|---|
+| Choose a package and only its lines stay. The filter follows the app across restarts. | Crashes, ANRs and native faults light up as they happen. One click jumps to the line. | Search, bookmarks, device controls and a performance monitor in one window. No Android SDK needed. |
 
-LogcatOn is built to be fast and to get you to the crash immediately. It stays smooth even under heavy log volume, and every signal — gutter strip, minimap dot, issues tray — is one click from jumping straight to the line that caused it.
+<br>
 
-![Signal highlighting in action](assets/record-signal.gif)
+![A crash lands: the gutter strip, inline pill, minimap dot and issues tray light up, and one click jumps to the line](assets/readme/signal.gif)
 
-<p align="center"><em>A crash lands — gutter strip, inline pill, minimap dot, and the issues tray light up in real time.</em></p>
+## Highlights
 
-| Feature | What it does |
+### Crashes find you
+
+32+ built-in signals cover crashes, ANRs, native faults, memory and lifecycle. Each one is marked in the gutter, inline, on the minimap and in the issues tray, and you can add your own. **Crash Triage** points to the likely cause, the relevant stack frame and what to check next. **Retrace** restores R8/ProGuard-obfuscated stack traces from your `mapping.txt`.
+
+![Crash Triage in the issues tray next to a highlighted FATAL EXCEPTION](assets/readme/signals.webp)
+
+### Search that speaks logcat
+
+Filter by message, tag, PID or TID, toggle log levels, and combine terms with `AND` / `OR` / `-exclude`, quoted phrases or regex presets built for logcat. `⌘K` → *Jump to time* takes you to a device timestamp or narrows to a time range.
+
+![Filter panel narrowing the log with an AND/OR query](assets/readme/filter.webp)
+
+### Read every line properly
+
+Double-click any line to see JSON, stack traces, XML and URLs formatted. Tags get their own colors, and bookmarks with color tags and notes keep the lines that matter one key away, across sessions.
+
+![Log line detail showing a JSON response pretty-printed](assets/readme/detail.webp)
+
+### Your device, from your desk
+
+Install APK / AAB / XAPK by drag and drop, then launch, force-stop or uninstall per app. Take screenshots, type into the device (Korean, CJK and emoji included) and move clipboard text both ways. A live CPU, memory and jank monitor runs on the same timeline as the signals.
+
+![Device Control panel and the performance monitor](assets/readme/device.webp)
+
+### Share and automate
+
+**Session Capsules** package logs, bookmarks, filters, signals and device details into one `.logcaton` file that a teammate can open as is. **Agent Port** connects an AI coding assistant to your live logs, crashes and metrics over MCP, and it can take you straight to the relevant line.
+
+## All features
+
+| | |
 |---|---|
-| **Auto package filter** | Pick an app — only its PID/TID lines pass, re-binding automatically when the app restarts |
-| **Signal catalog** | 32+ built-in patterns (crash · ANR · native fault · memory · lifecycle) highlighted via gutter strip, inline pill, minimap dot, and issues tray — click any of them to jump straight to the line, and Crash Triage surfaces the likely cause, stack frame, and next steps automatically — custom signals supported |
-| **Smart search & live filters** | 7-field filter panel, log-level toggles, AND/OR/NOT queries, quoted phrases, `-exclusion`, regex mode with logcat-friendly presets |
-| **Bookmarks & notes** | One-key toggle, color tags, jump cycling, persistent across sessions, export |
-| **1M-line sessions** | A ring buffer + virtualized rendering — only the visible rows are painted, the way VS Code's editor does it |
-| **Device tools** | Install APK/AAB/XAPK by drag & drop, launch / force-stop / uninstall per app, performance monitor (CPU · memory · jank) with a signal timeline |
-| **File mode** | Open `.log`/`.txt`, save filtered or raw |
-| **English & Korean UI** | Follows your OS language, switchable in Settings |
-| **Log line detail** | Double-click any line for readable JSON, stack trace, XML, and URL formatting |
-| **Agent Port** | Connect an AI coding assistant to your live logs, crashes, and metrics over MCP — it jumps straight to the relevant line |
-| **Session Capsules** | Package logs, bookmarks, filters, signals, and device details into one shareable `.logcaton` file |
-| **Jump to time** | `⌘K` (`Ctrl+K`) → *Jump to time* to jump to a device timestamp or filter by a time range |
-
-All of it free for personal and commercial use — see [License](#license).
-
-<details>
-<summary><strong>📸 More screenshots</strong></summary>
-
-**Smooth to scroll, easy on the eyes**
-
-![LogcatOn — smooth, high-performance log view](assets/features/design.webp)
-
-**Only the app you care about**
-
-![LogcatOn — filtering logs down to a single app](assets/features/app.webp)
-
-**Narrow down to the lines you want**
-
-![LogcatOn — search and filter panel](assets/features/filter.webp)
-
-**Crashes catch your eye, instantly**
-
-![LogcatOn — crash and error signals on the minimap](assets/features/signal.webp)
-
-**Performance, live at a glance**
-
-![LogcatOn — real-time performance monitor](assets/features/perf.webp)
-
-**Never lose the line that matters**
-
-![LogcatOn — bookmarked log lines](assets/features/bookmark.webp)
-
-**Dark or light — make it yours**
-
-![LogcatOn — dark and light themes](assets/features/theme.webp)
-
-</details>
+| **Auto package filter** | Only the chosen app's PID/TID lines pass, and the filter re-binds when the app restarts |
+| **Signals** | 32+ built-in patterns plus custom ones, shown in the gutter, inline pills, minimap and issues tray |
+| **Crash Triage** | Likely cause, key stack frame and next steps for each crash |
+| **Retrace** | Deobfuscates R8/ProGuard stack traces with `mapping.txt` |
+| **Copy crash report** | Right-click a crash to copy the device info, versions and full stack trace |
+| **Search & filters** | Multi-field filters, level toggles, `AND`/`OR`/`-exclude`, regex presets |
+| **Jump to time** | Go to a device timestamp or filter by time range |
+| **Line detail** | Readable JSON, stack trace, XML and URL formatting |
+| **Bookmarks & notes** | One-key toggle, color tags, jump cycling, export |
+| **Large sessions** | Up to 1M lines in a ring buffer, and only the visible rows are rendered |
+| **File mode** | Open `.log` / `.txt` saved by `adb logcat` in any `-v` format, and save filtered or raw logs |
+| **Device Control** | Screenshots, text input and two-way clipboard |
+| **App management** | Drag-and-drop install, plus launch, force-stop and uninstall |
+| **Performance monitor** | CPU, memory, jank and cold-start times on a signal timeline |
+| **Session Capsules** | One shareable `.logcaton` file per investigation |
+| **Agent Port** | MCP bridge for AI coding assistants |
+| **Look & language** | Dark and light themes, English and Korean UI |
 
 ## Install
 
-Grab the build for your OS from the **[release page](https://purpleeddy.github.io/logcat-on-releases/)** (or the [Releases](https://github.com/purpleeddy/logcat-on-releases/releases) tab):
+Download the build for your OS from the **[website](https://purpleeddy.github.io/logcat-on-releases/)** or the [Releases](https://github.com/purpleeddy/logcat-on-releases/releases) page. Updates are delivered in the app.
 
 | Platform | Installer | Portable |
 |---|---|---|
-| macOS (Universal — Intel / Apple Silicon) | `LogcatOn_*.dmg` | `LogcatOn-*-macos-universal-portable.tar.gz` |
+| macOS (Universal: Apple Silicon and Intel) | `LogcatOn_*.dmg` | `LogcatOn-*-macos-universal-portable.tar.gz` |
 | Windows (x64) | `LogcatOn_*_x64-setup.exe` · `LogcatOn_*_x64_en-US.msi` | `LogcatOn-*-windows-x64-portable.zip` |
 | Linux (x64) | `LogcatOn_*_amd64.AppImage` · `.deb` · `.rpm` | `LogcatOn-*-linux-x64-portable.tar.gz` |
 
-> **Unsigned builds** — releases are not yet code-signed, so your OS will warn on first launch:
-> **macOS**: right-click the app → *Open* (needed once) · **Windows**: SmartScreen → *More info* → *Run anyway*
-
-### Requirements
-
-- An Android device with USB debugging enabled, or an emulator (Android Studio AVD, Genymotion, …)
-
-> No Android SDK required — ADB and platform-tools are bundled. (If you already have ADB installed, yours is used automatically.)
+> [!NOTE]
+> macOS builds are signed and notarized. Windows builds are not code-signed yet, so if SmartScreen shows a warning, choose *More info* → *Run anyway*.
 
 ### Getting started
 
-1. **Launch** LogcatOn and plug in your device (or start an emulator).
-2. **Pick your app** from the package picker — the noise disappears, and the filter re-binds automatically when the app restarts.
-3. **Follow the signals** — crashes, ANRs, and native faults are already highlighted in the gutter, minimap, and issues tray.
+1. **Connect** an Android device with USB debugging on, or start an emulator. ADB is bundled, and an existing install is used automatically.
+2. **Pick your app** in the package picker. Only its lines stay.
+3. **Follow the signals.** Crashes, ANRs and native faults are already highlighted, and a click takes you to the line.
 
-## Feedback & Issues
+<sub>Installing `.aab` / `.apks` needs Java (JRE 8+). Viewing logs and installing `.apk` / `.xapk` don't.</sub>
 
-The source repository is private — **this repo is the official issue tracker** for LogcatOn.
+## Feedback
 
-- 🐛 [Report a bug](https://github.com/purpleeddy/logcat-on-releases/issues/new?template=bug_report.yml)
+The source code is private, so **this repository is LogcatOn's official issue tracker**.
+
+- 🐛 [Report a bug](https://github.com/purpleeddy/logcat-on-releases/issues/new?template=bug_report.yml): include your OS, the LogcatOn version and the steps to reproduce. Logs and screenshots help.
 - 💡 [Request a feature](https://github.com/purpleeddy/logcat-on-releases/issues/new?template=feature_request.yml)
-
-When reporting a bug, please include your OS + version, the LogcatOn version (release tag), and steps to reproduce. Logs and screenshots help a lot.
 
 ## License
 
-Free for personal and commercial use. Closed-source, distributed under a proprietary EULA — redistribution, resale, and reverse engineering are not permitted. Full text: [LICENSE](LICENSE).
+Free for personal and commercial use. LogcatOn is closed-source and distributed under a proprietary EULA, which doesn't allow redistribution, resale or reverse engineering. See [LICENSE](LICENSE).
+Bundled open-source components (Android platform-tools/adb, aapt2, bundletool, fonts and more) are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-Bundled third-party open-source components (Android platform-tools/adb · aapt2 · bundletool · fonts, …) are listed with their licenses in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-## Built with
-
-LogcatOn is developed with [cladding](https://github.com/qwerfunch/cladding) — the integrity layer for AI-coded software: spec-driven, drift-aware, iron-clad.
+<sub>Built with [cladding](https://github.com/qwerfunch/cladding), the integrity layer for AI-coded software.</sub>
 
 ---
 
