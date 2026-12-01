@@ -25,11 +25,11 @@
   <a href="https://github.com/purpleeddy/logcat-on-releases/issues/new/choose">Report an issue</a>
 </p>
 
-![LogcatOn — live logcat filtered to a single app, with crash signals on the gutter and minimap](assets/readme/hero.webp)
+![LogcatOn: logcat filtered to one app, with a crash highlighted in the stream and the issues tray](assets/readme/hero.webp)
 
 | 🎯 Pick your app | 🚨 See the crash first | 🧰 Everything at hand |
 |---|---|---|
-| Choose a package and only its lines stay. The filter follows the app across restarts. | Crashes, ANRs and native faults light up as they happen. One click jumps to the line. | Search, bookmarks, device controls and a performance monitor in one window. No Android SDK needed. |
+| Only your app's lines stay, even across restarts. | Crashes and ANRs light up as they happen. One click jumps to the line. | Search, bookmarks, device tools and a performance monitor. No Android SDK needed. |
 
 <br>
 
@@ -39,32 +39,27 @@
 
 ### Crashes find you
 
-32+ built-in signals cover crashes, ANRs, native faults, memory and lifecycle. Each one is marked in the gutter, inline, on the minimap and in the issues tray, and you can add your own. **Crash Triage** points to the likely cause, the relevant stack frame and what to check next. **Retrace** restores R8/ProGuard-obfuscated stack traces from your `mapping.txt`.
+32+ built-in signals mark crashes, ANRs and native faults across the gutter, minimap and issues tray. **Crash Triage** shows the likely cause, the stack frame and what to check next.
 
 ![Crash Triage in the issues tray next to a highlighted FATAL EXCEPTION](assets/readme/signals.webp)
 
 ### Search that speaks logcat
 
-Filter by message, tag, PID or TID, toggle log levels, and combine terms with `AND` / `OR` / `-exclude`, quoted phrases or regex presets built for logcat. `⌘K` → *Jump to time* takes you to a device timestamp or narrows to a time range.
+Filter by message, tag, PID or TID and combine terms with `AND`, `OR` and `-exclude`, or use regex presets built for logcat. `⌘K` → *Jump to time* goes straight to a timestamp.
 
 ![Filter panel narrowing the log with an AND/OR query](assets/readme/filter.webp)
 
 ### Read every line properly
 
-Double-click any line to see JSON, stack traces, XML and URLs formatted. Tags get their own colors, and bookmarks with color tags and notes keep the lines that matter one key away, across sessions.
+Double-click any line to see JSON, stack traces, XML or URLs formatted. Bookmarks with color tags and notes keep the important lines one key away.
 
 ![Log line detail showing a JSON response pretty-printed](assets/readme/detail.webp)
 
 ### Your device, from your desk
 
-Install APK / AAB / XAPK by drag and drop, then launch, force-stop or uninstall per app. Take screenshots, type into the device (Korean, CJK and emoji included) and move clipboard text both ways. A live CPU, memory and jank monitor runs on the same timeline as the signals.
+Drag and drop an APK, AAB or XAPK to install it, take screenshots, type into the device and move clipboard text both ways. A live CPU, memory and jank monitor runs on the same timeline as the signals.
 
 ![Device Control panel and the performance monitor](assets/readme/device.webp)
-
-### Share and automate
-
-- **Session Capsules**: save an investigation as a single `.logcaton` file
-- **Agent Port**: connect your AI coding assistant to live logs over MCP
 
 ## All features
 
@@ -73,6 +68,7 @@ Install APK / AAB / XAPK by drag and drop, then launch, force-stop or uninstall 
 - **Read**: line detail (JSON, stack, XML, URL) · tag colors · bookmarks & notes · 1M-line sessions
 - **Device**: drag-and-drop install · launch / stop / uninstall · screenshots · text input · clipboard · performance monitor
 - **Files**: open any `adb logcat -v` format · save filtered or raw
+- **Share**: Session Capsules (one `.logcaton` file per investigation) · Agent Port (live logs for AI assistants over MCP)
 - **Look**: dark / light themes · English / Korean
 
 ## Install
@@ -90,9 +86,9 @@ Download the build for your OS from the **[website](https://purpleeddy.github.io
 
 ### Getting started
 
-1. **Connect** an Android device with USB debugging on, or start an emulator. ADB is bundled, and an existing install is used automatically.
-2. **Pick your app** in the package picker. Only its lines stay.
-3. **Follow the signals.** Crashes, ANRs and native faults are already highlighted, and a click takes you to the line.
+1. **Connect** a device with USB debugging on, or start an emulator. ADB is bundled.
+2. **Pick your app** in the package picker.
+3. **Follow the signals.** Click any highlight to jump to the line.
 
 <sub>Installing `.aab` / `.apks` needs Java (JRE 8+). Viewing logs and installing `.apk` / `.xapk` don't.</sub>
 
@@ -100,12 +96,13 @@ Download the build for your OS from the **[website](https://purpleeddy.github.io
 
 The source code is private, so **this repository is LogcatOn's official issue tracker**.
 
-- 🐛 [Report a bug](https://github.com/purpleeddy/logcat-on-releases/issues/new?template=bug_report.yml): include your OS, the LogcatOn version and the steps to reproduce. Logs and screenshots help.
+- 🐛 [Report a bug](https://github.com/purpleeddy/logcat-on-releases/issues/new?template=bug_report.yml) with your OS, LogcatOn version and steps to reproduce
 - 💡 [Request a feature](https://github.com/purpleeddy/logcat-on-releases/issues/new?template=feature_request.yml)
 
 ## License
 
 Free for personal and commercial use. LogcatOn is closed-source and distributed under a proprietary EULA, which doesn't allow redistribution, resale or reverse engineering. See [LICENSE](LICENSE).
+
 Bundled open-source components (Android platform-tools/adb, aapt2, bundletool, fonts and more) are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 <sub>Built with [cladding](https://github.com/qwerfunch/cladding), the integrity layer for AI-coded software.</sub>
