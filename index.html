@@ -247,31 +247,31 @@
       <div class="sc-list" id="scList">
         <div class="sc-item on" data-i="0">
           <h3 data-i18n="features.app.title">Only the app you care about</h3>
-          <p data-i18n="features.app.desc">Connect a device and pick an app to see just its logs. Install, launch, and force-stop, all in one place.</p>
+          <p data-i18n="features.app.desc">Pick an app and see just its logs, even across restarts. Drag in an APK, AAB or XAPK to install, then launch or force-stop from the same place.</p>
         </div>
         <div class="sc-item" data-i="1">
           <h3 data-i18n="features.filter.title">Narrow down to the lines you want</h3>
-          <p data-i18n="features.filter.desc">Find, exclude, tag, PID and level filters — plus regex and AND/OR search.</p>
+          <p data-i18n="features.filter.desc">Find, exclude, tag, PID and level filters, plus regex and AND/OR search. ⌘K → Jump to time lands on any timestamp.</p>
         </div>
         <div class="sc-item" data-i="2">
           <h3 data-i18n="features.signal.title">Crashes catch your eye, instantly</h3>
-          <p data-i18n="features.signal.desc">Shown on the minimap, signal issues, and timeline — click to jump straight there.</p>
+          <p data-i18n="features.signal.desc">Marked on the minimap, signal issues and timeline, one click away. Crash Triage points to the likely cause, the stack frame and what to check next.</p>
         </div>
         <div class="sc-item" data-i="3">
           <h3 data-i18n="features.perf.title">Performance, live at a glance</h3>
           <p data-i18n="features.perf.desc">Monitor CPU, memory, jank, battery and temperature alongside your logs.</p>
         </div>
         <div class="sc-item" data-i="4">
-          <h3 data-i18n="features.bookmark.title">Never lose the line that matters</h3>
-          <p data-i18n="features.bookmark.desc">Bookmark key lines, tag them by color, and jump back in an instant.</p>
+          <h3 data-i18n="features.device.title">Your device, from your desk</h3>
+          <p data-i18n="features.device.desc">Take screenshots, type into the focused field (Korean, CJK and emoji included) and move clipboard text both ways.</p>
         </div>
       </div>
       <div class="sc-stage" id="stage">
-        <img class="on" src="assets/features/app.webp" alt="LogcatOn — filtering logs down to a single app" loading="lazy" width="1600" height="1005" data-zoom>
-        <img src="assets/features/filter.webp" alt="LogcatOn — search and filter panel" loading="lazy" width="1600" height="1005" data-zoom>
-        <img src="assets/features/signal.webp" alt="LogcatOn — crash and error signals on the minimap" loading="lazy" width="1600" height="1005" data-zoom>
-        <img src="assets/features/perf.webp" alt="LogcatOn — real-time performance monitor" loading="lazy" width="1600" height="1005" data-zoom>
-        <img src="assets/features/bookmark.webp" alt="LogcatOn — bookmarked log lines" loading="lazy" width="1600" height="1005" data-zoom>
+        <img class="on" src="assets/features/app-picker.webp" alt="LogcatOn — picking an app to filter logs down to it" loading="lazy" width="1600" height="1005" data-zoom>
+        <img src="assets/features/search.webp" alt="LogcatOn — filter panel with an OR search" loading="lazy" width="1600" height="1005" data-zoom>
+        <img src="assets/features/triage.webp" alt="LogcatOn — Crash Triage next to a highlighted FATAL EXCEPTION" loading="lazy" width="1600" height="1005" data-zoom>
+        <img src="assets/features/monitor.webp" alt="LogcatOn — real-time performance monitor" loading="lazy" width="1600" height="1005" data-zoom>
+        <img src="assets/features/device.webp" alt="LogcatOn — Device Control panel" loading="lazy" width="1600" height="1005" data-zoom>
         <div class="sc-prog" id="scProg"></div>
       </div>
     </div>
@@ -402,6 +402,44 @@
             <li>Activity START</li><li>Displayed (first frame)</li>
             <li>Process … has died</li><li>Force stopping</li>
           </div>
+        </div>
+      </div>
+
+      <!-- ⑦ Agent Port — MCP 클라이언트가 실시간 로그를 읽고 해당 줄로 이동 -->
+      <div class="card c2 rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5M9 8V2M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></svg></div>
+        <h3 data-i18n="details.agent.title">Your AI assistant reads along</h3>
+        <p data-i18n="details.agent.desc">Agent Port connects local MCP clients to your live logs, crashes and metrics, and the assistant can take you straight to the line.</p>
+        <div class="ap">
+          <div class="ap-q">Why did checkout crash?</div>
+          <div class="ap-a"><b>NullPointerException</b> in CouponValidator.validate<span class="ap-go">→ line 2898</span></div>
+        </div>
+      </div>
+
+      <!-- ⑧ Session Capsules — 조사 하나를 .logcaton 파일 하나로 -->
+      <div class="card c2 rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+        <h3 data-i18n="details.capsule.title">One file per investigation</h3>
+        <p data-i18n="details.capsule.desc">Session Capsules pack logs, bookmarks, filters, signals, device details and an optional mapping file into one .logcaton file.</p>
+        <div class="cap">
+          <div class="cap-f">checkout-crash.logcaton</div>
+          <div class="chips"><span class="chip">logs</span><span class="chip">bookmarks</span><span class="chip">filters</span><span class="chip">signals</span><span class="chip">device</span><span class="chip">mapping.txt</span></div>
+        </div>
+      </div>
+
+      <!-- ⑨ 컬럼 — 헤더 우클릭 메뉴 (앱 표기 그대로, 영문 고정) -->
+      <div class="card c2 rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></div>
+        <h3 data-i18n="details.columns.title">Columns, your way</h3>
+        <p data-i18n="details.columns.desc">Log files saved in any -v format open with year, zone and UID intact. Right-click a header to hide columns or go compact.</p>
+        <div class="ccx-menu colm">
+          <div class="on">Hide “UID” column</div>
+          <div class="sep"><i>✓</i>Date</div>
+          <div><i>✓</i>Zone</div>
+          <div><i>✓</i>UID</div>
+          <div class="sep">Show message only</div>
+          <div class="off">Show hidden columns</div>
+          <div class="sep"><i></i>Compact mode</div>
         </div>
       </div>
     </div>
