@@ -24,9 +24,18 @@ Each ships with its license file alongside the binary:
 | Android Platform Tools (`adb`) | Apache-2.0 | `src-tauri/resources/platform-tools/LICENSE-platform-tools.txt` |
 | `aapt2` | Apache-2.0 | `src-tauri/resources/aapt2-bundle/LICENSE-aapt2-bundle.txt` |
 | `bundletool` | Apache-2.0 | `src-tauri/resources/bundletool/LICENSE-bundletool.txt` |
+| LogcatOn device helper (`logcaton-helper.jar`) — **portions ported from [scrcpy](https://github.com/Genymobile/scrcpy)** | Apache-2.0 | `device-helper/LICENSE-scrcpy.txt` |
 
 The full Apache License 2.0 text is reproduced in those files and is also available at
 <https://www.apache.org/licenses/LICENSE-2.0>.
+
+The device helper is **built from source in this repository** (`device-helper/`, dexed into
+`src-tauri/resources/device-helper/logcaton-helper.jar`), not a redistributed upstream binary.
+Two of its three source files — `FakeContext.java` and `Workarounds.java` — are **derived from
+scrcpy** (Copyright (C) 2018 Genymobile, Copyright (C) 2018-2026 Romain Vimont), Apache-2.0,
+ported from commit `2926c06c5dc3064ae6d8db706f1a98a37cfcf3f0` with modifications. The license
+text and the attribution details are in `device-helper/LICENSE-scrcpy.txt` and
+`device-helper/README.md`.
 
 ## 2. Fonts
 
@@ -175,6 +184,7 @@ conservatively for completeness. SPDX identifiers are as declared by each packag
 - aho-corasick 1.1.4 — Unlicense OR MIT
 - alloc-no-stdlib 2.0.4 — BSD-3-Clause
 - alloc-stdlib 0.2.2 — BSD-3-Clause
+- allocator-api2 0.2.21 — MIT OR Apache-2.0
 - android_system_properties 0.1.5 — MIT/Apache-2.0
 - anes 0.1.6 — MIT OR Apache-2.0
 - anstyle 1.0.14 — MIT OR Apache-2.0
@@ -395,6 +405,7 @@ conservatively for completeness. SPDX identifiers are as declared by each packag
 - keyboard-types 0.7.0 — MIT OR Apache-2.0
 - language-tags 0.3.2 — MIT/Apache-2.0
 - lazy_static 1.5.0 — MIT OR Apache-2.0
+- leb128 0.2.7 — MIT OR Apache-2.0
 - leb128fmt 0.1.0 — MIT OR Apache-2.0
 - libappindicator 0.9.0 — Apache-2.0 OR MIT
 - libappindicator-sys 0.9.0 — Apache-2.0 OR MIT
@@ -496,6 +507,7 @@ conservatively for completeness. SPDX identifiers are as declared by each packag
 - proc-macro-error-attr 1.0.4 — MIT OR Apache-2.0
 - proc-macro2 1.0.106 — MIT OR Apache-2.0
 - procfs-core 0.16.0 — MIT OR Apache-2.0
+- proguard 5.10.3 — BSD-3-Clause
 - quick-xml 0.39.2 — MIT
 - quinn 0.11.9 — MIT OR Apache-2.0
 - quinn-proto 0.11.14 — MIT OR Apache-2.0
@@ -547,6 +559,7 @@ conservatively for completeness. SPDX identifiers are as declared by each packag
 - security-framework 3.7.0 — MIT OR Apache-2.0
 - security-framework-sys 2.17.0 — MIT OR Apache-2.0
 - selectors 0.36.1 — MPL-2.0
+- self_cell 1.2.2 — Apache-2.0 OR GPL-2.0-only
 - semver 1.0.28 — MIT OR Apache-2.0
 - sentry 0.42.0 — MIT
 - sentry-actix 0.42.0 — MIT
@@ -697,6 +710,7 @@ conservatively for completeness. SPDX identifiers are as declared by each packag
 - wasm-metadata 0.244.0 — Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
 - wasm-streams 0.5.0 — MIT OR Apache-2.0
 - wasmparser 0.244.0 — Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+- watto 0.2.0 — Apache-2.0
 - web-sys 0.3.97 — MIT OR Apache-2.0
 - web-time 1.1.0 — MIT OR Apache-2.0
 - web_atoms 0.2.4 — MIT OR Apache-2.0
