@@ -25,7 +25,7 @@
   <a href="https://github.com/purpleeddy/logcat-on-releases/issues/new/choose">Report an issue</a>
 </p>
 
-![LogcatOn: logcat filtered to one app, with a crash highlighted in the stream and the issues tray](assets/readme/hero.webp)
+![LogcatOn: logcat filtered to one app. A crash lands, the gutter, minimap and issues tray light up, one click jumps to the line and Crash Triage opens](assets/readme/signal.gif)
 
 | 🎯 Only your app | 🚨 See the crash first | 🧰 Everything at hand |
 |---|---|---|
@@ -37,7 +37,7 @@
 
 32+ built-in signals mark crashes, ANRs and native faults across the gutter, minimap and issues tray. **Crash Triage** shows the likely cause, the stack frame and what to check next.
 
-![A crash lands: the gutter strip, inline pill, minimap dot and issues tray light up, one click jumps to the line and Crash Triage opens](assets/readme/signal.gif)
+![Crash Triage in the issues tray next to a highlighted FATAL EXCEPTION](assets/readme/signals.webp)
 
 <table>
 <tr>
@@ -59,6 +59,19 @@
 Drag and drop an APK, AAB or XAPK to install it, take screenshots, type into the device and move clipboard text both ways. A live CPU, memory and jank monitor runs on the same timeline as the signals.
 
 ![Device Control panel and the performance monitor](assets/readme/device.webp)
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3>Share an investigation</h3>
+<p><strong>Session Capsules</strong> pack the logs, bookmarks, filters, signals, device info and <code>mapping.txt</code> into one <code>.logcaton</code> file. A teammate opens it and sees exactly what you saw.</p>
+</td>
+<td width="50%" valign="top">
+<h3>Hand logs to your AI assistant</h3>
+<p><strong>Agent Port</strong> serves the live log to AI coding assistants over MCP, so you can ask “why did checkout crash?” and get an answer grounded in the actual lines.</p>
+</td>
+</tr>
+</table>
 
 ## All features
 
