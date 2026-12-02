@@ -31,29 +31,28 @@
 |---|---|---|
 | Everything else drops out, even when the app restarts. | Crashes and ANRs light up as they happen. One click jumps to the line. | Search, bookmarks, device tools and a performance monitor. No Android SDK needed. |
 
-<br>
-
-![A crash lands: the gutter strip, inline pill, minimap dot and issues tray light up, and one click jumps to the line](assets/readme/signal.gif)
-
 ## Highlights
 
 ### Crashes find you
 
 32+ built-in signals mark crashes, ANRs and native faults across the gutter, minimap and issues tray. **Crash Triage** shows the likely cause, the stack frame and what to check next.
 
-![Crash Triage in the issues tray next to a highlighted FATAL EXCEPTION](assets/readme/signals.webp)
+![A crash lands: the gutter strip, inline pill, minimap dot and issues tray light up, one click jumps to the line and Crash Triage opens](assets/readme/signal.gif)
 
-### Search that speaks logcat
-
-Filter by message, tag, PID or TID and combine terms with `AND`, `OR` and `-exclude`, or use regex presets built for logcat. `⌘K` → *Jump to time* goes straight to a timestamp.
-
-![Filter panel narrowing the log with an AND/OR query](assets/readme/filter.webp)
-
-### Read every line properly
-
-Double-click any line to see JSON, stack traces, XML or URLs formatted. Bookmarks with color tags and notes keep the important lines one key away.
-
-![Log line detail showing a JSON response pretty-printed](assets/readme/detail.webp)
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3>Search that speaks logcat</h3>
+<p>Filter by message, tag, PID or TID and combine terms with <code>AND</code>, <code>OR</code> and <code>-exclude</code>, or use regex presets built for logcat. <code>⌘K</code> → <em>Jump to time</em> goes straight to a timestamp.</p>
+<img src="assets/readme/filter.webp" width="100%" alt="Filter panel narrowing the log with an AND/OR query">
+</td>
+<td width="50%" valign="top">
+<h3>Read every line properly</h3>
+<p>Double-click any line to see JSON, stack traces, XML or URLs formatted. Bookmarks with color tags and notes keep the important lines one key away.</p>
+<img src="assets/readme/detail.webp" width="100%" alt="Log line detail showing a JSON response pretty-printed">
+</td>
+</tr>
+</table>
 
 ### Your device, from your desk
 
