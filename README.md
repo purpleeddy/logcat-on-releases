@@ -44,34 +44,25 @@
 <td width="50%" valign="top">
 <h3>Search that speaks logcat</h3>
 <p>Filter by message, tag, PID or TID and combine terms with <code>AND</code>, <code>OR</code> and <code>-exclude</code>, or use regex presets built for logcat. <code>⌘K</code> → <em>Jump to time</em> goes straight to a timestamp.</p>
-<img src="assets/readme/filter.webp" width="100%" alt="Filter panel narrowing the log with an AND/OR query">
 </td>
 <td width="50%" valign="top">
 <h3>Read every line properly</h3>
 <p>Double-click any line to see JSON, stack traces, XML or URLs formatted. Bookmarks with color tags and notes keep the important lines one key away.</p>
-<img src="assets/readme/detail.webp" width="100%" alt="Log line detail showing a JSON response pretty-printed">
 </td>
 </tr>
-</table>
-
-### Your device, from your desk
-
-Drag and drop an APK, AAB or XAPK to install it, take screenshots, type into the device and move clipboard text both ways. A live CPU, memory and jank monitor runs on the same timeline as the signals.
-
-![Device Control panel and the performance monitor](assets/readme/device.webp)
-
-<table>
 <tr>
 <td width="50%" valign="top">
-<h3>Share an investigation</h3>
-<p><strong>Session Capsules</strong> pack the logs, bookmarks, filters, signals, device info and <code>mapping.txt</code> into one <code>.logcaton</code> file. A teammate opens it and sees exactly what you saw.</p>
+<h3>Your device, from your desk</h3>
+<p>Drag and drop an APK, AAB or XAPK to install it, take screenshots, type into the device and move clipboard text both ways. A live CPU, memory and jank monitor runs on the same timeline as the signals.</p>
 </td>
 <td width="50%" valign="top">
-<h3>Hand logs to your AI assistant</h3>
-<p><strong>Agent Port</strong> serves the live log to AI coding assistants over MCP, so you can ask “why did checkout crash?” and get an answer grounded in the actual lines.</p>
+<h3>Share and hand off</h3>
+<p><strong>Session Capsules</strong> pack logs, bookmarks, filters, signals and <code>mapping.txt</code> into one <code>.logcaton</code> file. <strong>Agent Port</strong> serves the live log to AI coding assistants over MCP.</p>
 </td>
 </tr>
 </table>
+
+More screens on the [website](https://purpleeddy.github.io/logcat-on-releases/).
 
 ## All features
 
