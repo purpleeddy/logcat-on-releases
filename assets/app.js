@@ -1,15 +1,5 @@
-// app.js — releases.json(빌드 타임 베이크)을 읽어 페이지를 렌더한다.
-// 책임: i18n(4개 언어 자동감지+토글), 다크/라이트 테마, OS 감지 메인 다운로드,
-//       릴리즈 노트 렌더, 히어로 라이브 로그 데모, 데모 밴드 영상.
-//
-// 렌더 함수(render*)의 마크업/클래스는 scripts/prerender.mjs 와 1:1 로 유지할 것.
-// 한쪽만 고치면 JS 미실행 크롤러가 보는 화면과 사용자가 보는 화면이 갈라진다.
-import { STRINGS, LANG_NAMES, OS_NAMES } from './i18n.js';
-
-const LANGS = ['en', 'ko', 'ja', 'zh'];
-const HTML_LANG = { en: 'en', ko: 'ko', ja: 'ja', zh: 'zh-CN' };
-const DATE_LOCALE = { en: 'en-US', ko: 'ko-KR', ja: 'ja-JP', zh: 'zh-CN' };
-const SITE_BASE = 'https://logcaton.com/';
+import { locales, loadStrings, matchLocale, legacyDestination } from './site-locales.js';
+import { escapeHtml, humanSize, renderReleaseList } from './release-view.js';
 
 const LANG_KEY = 'logcaton.lang';
 const THEME_KEY = 'logcaton.theme';
@@ -17,7 +7,11 @@ const THEME_KEY = 'logcaton.theme';
 const GOATCOUNTER_CODE = 'logcaton';
 const THEME_COLOR = { dark: '#07080B', light: '#FFFCF4' };
 
-const state = { lang: detectLang(), os: detectOS(), data: null };
+const locale = matchLocale(document.documentElement.lang) ?? locales[0];
+const baked = document.getElementById('page-data');
+const pageData = baked ? JSON.parse(baked.textContent) : null;
+const strings = pageData?.strings ?? await loadStrings(locale.id);
+const state = { os: detectOS(), data: null };
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ------------------------------------------------------------------ helpers
@@ -25,33 +19,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
 
 function t(key) {
-  return STRINGS[state.lang][key] ?? STRINGS.en[key] ?? key;
-}
-
-function detectOSLang() {
-  const nav = (navigator.language || 'en').toLowerCase();
-  if (nav.startsWith('ko')) return 'ko';
-  if (nav.startsWith('ja')) return 'ja';
-  if (nav.startsWith('zh')) return 'zh'; // 번체 사용자도 간체로 폴백
-  return 'en';
-}
-
-function detectLang() {
-  // 우선순위: URL ?lang= (hreflang 검색 유입) → 저장된 선택 → OS 언어
-  const urlLang = new URLSearchParams(window.location.search).get('lang');
-  if (LANGS.includes(urlLang)) return urlLang;
-  try {
-    const saved = localStorage.getItem(LANG_KEY);
-    if (LANGS.includes(saved)) return saved;
-  } catch { /* 프라이빗 모드 */ }
-  return detectOSLang();
-}
-
-// 드롭다운 순서 개인화 — OS 언어를 맨 위로. 기준은 현재 선택이 아니라 OS 언어(1회 고정)
-// — 선택할 때마다 재배열되면 공간 기억이 깨진다.
-function personalizeLangMenu() {
-  const item = document.querySelector(`#langMenu [data-lang="${detectOSLang()}"]`)?.closest('li');
-  item?.parentElement.prepend(item);
+  return strings[key];
 }
 
 function detectOS() {
@@ -62,26 +30,6 @@ function detectOS() {
   if (p.includes('win') || ua.includes('win')) return 'windows';
   if (p.includes('linux') || ua.includes('x11')) return 'linux';
   return null;
-}
-
-function escapeHtml(s) {
-  return String(s)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-function humanSize(b) {
-  if (b >= 1e9) return (b / 1e9).toFixed(2) + ' GB';
-  if (b >= 1e6) return (b / 1e6).toFixed(1) + ' MB';
-  if (b >= 1e3) return (b / 1e3).toFixed(0) + ' KB';
-  return b + ' B';
-}
-
-function formatDate(iso) {
-  if (!iso) return '';
-  return new Intl.DateTimeFormat(DATE_LOCALE[state.lang], {
-    year: 'numeric', month: 'long', day: 'numeric',
-  }).format(new Date(iso));
 }
 
 // -------------------------------------------------------------------- 테마
@@ -116,7 +64,7 @@ function setupTheme() {
 
 // ----------------------------------------------------------------- i18n 적용
 
-// h1 은 사전 값에 <br> 이 들어 있다. 줄마다 마스크 리빌을 걸기 위해
+// h1 번역의 <br>로 제목 줄을 나눈다. 줄마다 마스크 리빌을 걸기 위해
 // 각 줄을 .ln > span 으로 감싼다 — 사전에는 마크업을 넣지 않는다.
 function wrapHeroLines() {
   const h1 = $('heroHeading');
@@ -131,134 +79,13 @@ function wrapHeroLines() {
 function applyDynamicText() {
   const latest = state.data?.releases?.[0];
   const badge = $('heroBadge');
-  if (badge) badge.textContent = t('hero.badge').replace('{tag}', latest?.tag ?? 'macOS');
+  if (badge && latest) badge.textContent = t('hero.badge').replace('{tag}', latest.tag);
 
   const meta = $('primaryDownloadMeta');
   if (meta && latest) {
     const primary = state.os ? latest.primary[state.os] : null;
-    meta.innerHTML = t('hero.meta').replace('{size}', primary ? humanSize(primary.sizeBytes) : latest.tag);
+    meta.innerHTML = t('hero.meta').replace('{size}', primary ? humanSize(primary.sizeBytes) : escapeHtml(latest.tag));
   }
-}
-
-function applyLang() {
-  document.documentElement.lang = HTML_LANG[state.lang];
-  document.title = t('meta.title');
-  document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
-  $('langToggleLabel').textContent = LANG_NAMES[state.lang];
-  for (const btn of document.querySelectorAll('#langMenu [data-lang]')) {
-    btn.classList.toggle('sel', btn.dataset.lang === state.lang);
-  }
-  // SEO: 언어별 URL(기본=en, 그 외 ?lang=xx) 및 canonical 을 현재 언어와 동기화
-  try {
-    const url = new URL(window.location.href);
-    if (state.lang === 'en') url.searchParams.delete('lang');
-    else url.searchParams.set('lang', state.lang);
-    window.history.replaceState(null, '', url);
-    document
-      .querySelector('link[rel="canonical"]')
-      ?.setAttribute('href', state.lang === 'en' ? SITE_BASE : `${SITE_BASE}?lang=${state.lang}`);
-  } catch { /* file:// 등 */ }
-
-  for (const el of document.querySelectorAll('[data-i18n]')) {
-    el.innerHTML = t(el.dataset.i18n); // 사전은 이 레포 코드 — 신뢰 경계 안
-  }
-  for (const el of document.querySelectorAll('[data-i18n-title]')) {
-    const label = t(el.dataset.i18nTitle);
-    el.title = label;
-    el.setAttribute('aria-label', label);
-  }
-  wrapHeroLines();
-  applyDynamicText();
-  // 날짜·라벨 등 언어 의존 동적 콘텐츠는 통째로 다시 렌더
-  if (state.data) render();
-  else renderGitHubStars();
-}
-
-// ------------------------------------------------------------- 릴리즈 렌더링
-// prerender.mjs 와 동일한 마크업을 낼 것.
-
-const DOT = {
-  added: 'dot-added', fixed: 'dot-fixed', changed: 'dot-changed',
-  removed: 'dot-removed', security: 'dot-security', deprecated: 'dot-other', other: 'dot-other',
-};
-
-const CARET = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
-const DL_ICON = '<svg class="adl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
-const OS_ICON = {
-  macos: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.6.9s-1.9-.9-3.1-.8c-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.1 1.2 9.5.8 1.1 1.7 2.4 3 2.4 1.2 0 1.6-.8 3.1-.8s1.9.8 3.1.7c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.6-1-2.6-3.8zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.5z"/></svg>',
-  windows: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3zM11.5 4.3L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>',
-  linux: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2 0-3 1.7-3 3.6 0 1.4-.3 2.2-1.1 3.3C6.6 10.6 6 12 6 13.8c0 1-.6 1.9-1 2.6-.6 1-.3 2.1 1 2.4 1 .2 2 .6 2.8 1.2.9.7 1.9 1 3.2 1s2.3-.3 3.2-1c.8-.6 1.8-1 2.8-1.2 1.3-.3 1.6-1.4 1-2.4-.4-.7-1-1.6-1-2.6 0-1.8-.6-3.2-1.9-4.9-.8-1.1-1.1-1.9-1.1-3.3C15 3.7 14 2 12 2z"/></svg>',
-  other: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
-};
-
-function renderSections(sections) {
-  return sections
-    .map((s) => {
-      const header = s.title
-        ? `<h4><u class="${DOT[s.category] ?? DOT.other}"></u>${escapeHtml(s.title)}</h4>`
-        : '';
-      const paragraphs = s.paragraphs.map((p) => `<p>${p}</p>`).join('');
-      const items = s.items.length ? `<ul>${s.items.map((it) => `<li>${it}</li>`).join('')}</ul>` : '';
-      return `<div class="rel-sec">${header}${paragraphs}${items}</div>`;
-    })
-    .join('');
-}
-
-function renderAssetRow(a) {
-  return `<a class="arow" href="${escapeHtml(a.url)}" download>
-      <span class="an">${escapeHtml(a.name)}</span>
-      ${a.kind !== 'other' ? `<span class="ak">${t('kind.' + a.kind)}</span>` : ''}
-      <span class="as">${humanSize(a.sizeBytes)}</span>${DL_ICON}
-    </a>`;
-}
-
-function renderAssets(release, { open, anchorId }) {
-  if (!release.assetCount) return '';
-  const groups = ['macos', 'windows', 'linux', 'other']
-    .filter((p) => release.assets[p].length)
-    .map((p) => `<div class="agroup"><h5>${OS_ICON[p]}${t('group.' + p)}</h5>${release.assets[p].map(renderAssetRow).join('')}</div>`)
-    .join('');
-
-  return `<div class="rel-assets"${anchorId ? ` id="${anchorId}"` : ''}>
-      <details class="assets"${open ? ' open' : ''}>
-        <summary><span class="rel-cv">${CARET}</span>${t('assets.title')}<span class="assets-n">${release.assetCount}</span></summary>
-        <div>${groups}</div>
-      </details>
-    </div>`;
-}
-
-function renderBadge(release, isLatest) {
-  if (release.prerelease) return `<span class="tag pre">${t('releases.prerelease')}</span>`;
-  if (isLatest) return `<span class="tag">${t('releases.latest')}</span>`;
-  return '';
-}
-
-function renderLatest(release) {
-  return `<div class="rel-latest">
-      <div class="rel-top">
-        ${renderBadge(release, true)}
-        <h3>${escapeHtml(release.name)}</h3>
-        <span class="rel-when">${formatDate(release.publishedAt)}</span>
-      </div>
-      <div class="rel-body md">
-        ${renderSections(release.sections)}
-        ${renderAssets(release, { open: true, anchorId: 'latest-assets' })}
-      </div>
-    </div>`;
-}
-
-function renderOlder(release) {
-  return `<details class="rel-old">
-      <summary>
-        <span class="rel-cv">${CARET}</span>${escapeHtml(release.name)}
-        ${renderBadge(release, false)}
-        <span class="rel-when">${formatDate(release.publishedAt)}</span>
-      </summary>
-      <div class="rel-body md">
-        ${renderSections(release.sections)}
-        ${renderAssets(release, { open: false })}
-      </div>
-    </details>`;
 }
 
 function render() {
@@ -277,8 +104,8 @@ function render() {
   }
   emptyEl.classList.add('hidden');
 
-  const [latest, ...older] = releases;
-  listEl.innerHTML = renderLatest(latest) + older.map(renderOlder).join('');
+  const latest = releases[0];
+  if (!pageData) listEl.innerHTML = renderReleaseList(releases, strings, locale.tag);
 
   renderDownloadButton(latest, downloadEl);
   renderOsCards(latest);
@@ -293,14 +120,16 @@ function renderDownloadButton(latest, downloadEl) {
 
   if (primary) {
     btn.href = primary.url;
+    btn.dataset.downloadOs = state.os;
     btn.setAttribute('download', '');
-    label.textContent = t('download.for').replace('{os}', OS_NAMES[state.os]);
+    label.textContent = t('download.for').replace('{os}', { macos: 'macOS', windows: 'Windows', linux: 'Linux' }[state.os]);
   } else {
     btn.href = '#latest-assets';
     btn.removeAttribute('download');
     label.textContent = t('download.viewAll');
   }
-  $('otherPlatforms').innerHTML = t('download.otherPlatforms');
+  $('otherPlatforms').textContent = t('download.otherPlatforms');
+  $('otherPlatforms').classList.toggle('hidden', !primary);
   downloadEl.classList.remove('hidden');
   downloadEl.classList.add('flex');
   renderStats(latest);
@@ -316,6 +145,7 @@ function renderOsCards(latest) {
     if (!p) { el.classList.add('hidden'); continue; }
     el.classList.remove('hidden');
     el.href = p.url;
+    el.dataset.downloadOs = os;
     el.setAttribute('download', '');
     const ext = p.name.includes('.') ? '.' + p.name.split('.').pop() : '';
     small.textContent = `${ext} · ${humanSize(p.sizeBytes)}`;
@@ -342,7 +172,7 @@ function ensureGoatCounter() {
 // 숫자는 곧바로 찍는다. 카운트업 애니메이션을 쓰면 (1) 완성된 값이 보이기까지
 // 1.4초가 걸려 "지금 값"이라는 인상이 약해지고, (2) 구운 값으로 굴러가던 루프가
 // 나중에 도착한 라이브 방문수를 매 프레임 덮어써 옛 숫자로 끝나는 문제가 있었다.
-const fmtNum = (n) => new Intl.NumberFormat(DATE_LOCALE[state.lang]).format(n);
+const fmtNum = (n) => new Intl.NumberFormat(locale.tag).format(n);
 
 // GitHub API 조회는 빌드에서만 한다. 데이터가 없으면 숫자 없이 링크만 남긴다.
 function renderGitHubStars() {
@@ -702,6 +532,7 @@ function setupChrome() {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.14 });
+  document.documentElement.classList.add('reveal');
   document.querySelectorAll('.rv').forEach((el, i) => {
     el.style.transitionDelay = (i % 3 * 70) + 'ms';
     io.observe(el);
@@ -734,38 +565,75 @@ function setupLightbox() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 }
 
-// 언어 드롭다운 — 버튼으로 펼치고, 항목 선택·바깥 클릭·ESC 로 닫는다
-// 표시 여부는 .on 으로 제어한다 — app.css 의 #langMenu 는 기본이
-// opacity:0 / pointer-events:none 이고 .on 에서만 보인다.
-// (hidden 을 토글하면 display 만 풀리고 투명·클릭불가 상태가 남아 버튼이 죽는다)
+// Native links work without script. Carry attribution and the current section across languages.
 function setupLangMenu() {
-  const menu = $('langMenu');
-  const close = () => menu.classList.remove('on');
-  $('langToggle').addEventListener('click', (e) => {
-    e.stopPropagation();
-    menu.classList.toggle('on');
-  });
-  for (const btn of menu.querySelectorAll('[data-lang]')) {
-    btn.addEventListener('click', () => {
-      state.lang = btn.dataset.lang;
-      try { localStorage.setItem(LANG_KEY, state.lang); } catch { /* 프라이빗 모드 */ }
-      close();
-      applyLang();
+  const picker = $('languagePicker');
+  if (!picker) {
+    // A pre-migration HTML document can load the new script from the Pages CDN.
+    const destination = legacyDestination(location.href);
+    if (destination) location.replace(destination.href);
+    const oldMenu = $('langMenu');
+    $('langToggle').addEventListener('click', () => oldMenu.classList.toggle('on'));
+    for (const button of oldMenu.querySelectorAll('[data-lang]')) {
+      button.addEventListener('click', () => {
+        const target = new URL(location.href);
+        target.pathname = matchLocale(button.dataset.lang).path;
+        target.searchParams.delete('lang');
+        location.assign(target.href);
+      });
+    }
+    return;
+  }
+  const links = [...picker.querySelectorAll('[data-lang]')];
+  const url = new URL(location.href);
+  url.searchParams.delete('lang');
+  let saved;
+  try { saved = localStorage.getItem(LANG_KEY); } catch { /* storage optional */ }
+  const preferred = [saved, ...navigator.languages].map(matchLocale).find(Boolean);
+  for (const link of links) {
+    const target = new URL(link.href);
+    target.search = url.search;
+    target.hash = url.hash;
+    link.href = target.href;
+    if (link.dataset.lang === preferred?.id) $('langMenu').prepend(link.closest('li'));
+    link.addEventListener('click', () => {
+      try { localStorage.setItem(LANG_KEY, link.dataset.lang); } catch { /* storage optional */ }
     });
   }
-  document.addEventListener('click', close);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  // The hash can change after the menu was first built.
+  picker.addEventListener('toggle', () => {
+    if (picker.open) for (const link of links) link.hash = location.hash;
+  });
+  document.addEventListener('click', event => {
+    if (!picker.contains(event.target)) picker.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && picker.open) {
+      picker.open = false;
+      $('langToggle').focus();
+    }
+  });
+}
+
+function trackDownloads() {
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[download][data-download-os]');
+    if (link) window.goatcounter?.count?.({
+      path: 'download/' + locale.tag + '/' + link.dataset.downloadOs,
+      title: 'Download click', event: true,
+    });
+  });
 }
 
 // ------------------------------------------------------------------- 부트랩
 
 async function loadData() {
   // 프로덕션: 워크플로가 dist/releases.json 생성. 로컬(레포 루트 서빙): 샘플 픽스처 폴백.
-  for (const url of ['releases.json', 'data/releases.sample.json']) {
+  for (const url of ['/releases.json', '/data/releases.sample.json']) {
     try {
       const res = await fetch(url);
       if (res.ok) {
-        if (url !== 'releases.json') console.info('[logcaton] using local sample fixture:', url);
+        if (url !== '/releases.json') console.info('[logcaton] using local sample fixture:', url);
         return await res.json();
       }
     } catch { /* 다음 후보 시도 */ }
@@ -781,7 +649,7 @@ setupHeroDemo();
 setupBandVideo();
 setupShowcase();
 ensureGoatCounter();   // 방문 집계 — 릴리즈 유무와 무관하게 모든 방문에서
-personalizeLangMenu();
-applyLang();
-state.data = await loadData();
+trackDownloads();
+wrapHeroLines();
+state.data = pageData ?? await loadData();
 render();

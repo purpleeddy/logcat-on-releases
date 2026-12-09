@@ -1,0 +1,15 @@
+--------- beginning of main
+12-01 14:22:08.018  7146  7146 I BrewCheckout: Checkout opened
+12-01 14:22:10.340  7146  7146 I BrewCheckout: Apply tapped, coupon length=0
+12-01 14:22:10.341  7146  7146 D AndroidRuntime: Shutting down VM
+--------- beginning of crash
+12-01 14:22:10.342  7146  7146 E AndroidRuntime: FATAL EXCEPTION: main
+12-01 14:22:10.342  7146  7146 E AndroidRuntime: Process: com.example.brew, PID: 7146
+12-01 14:22:10.342  7146  7146 E AndroidRuntime: java.lang.IllegalStateException: Could not apply coupon
+12-01 14:22:10.342  7146  7146 E AndroidRuntime: 	at com.example.brew.CheckoutScreen.applyCoupon(CheckoutScreen.kt:51)
+12-01 14:22:10.342  7146  7146 E AndroidRuntime: 	at com.example.brew.CheckoutScreen.onApplyClick(CheckoutScreen.kt:36)
+12-01 14:22:10.342  7146  7146 E AndroidRuntime: 	at android.view.View.performClick(View.java:7506)
+12-01 14:22:10.342  7146  7146 E AndroidRuntime: Caused by: java.lang.IllegalArgumentException: Coupon code is blank
+12-01 14:22:10.342  7146  7146 E AndroidRuntime: 	at com.example.brew.CouponValidator.check(CouponValidator.kt:27)
+12-01 14:22:10.342  7146  7146 E AndroidRuntime: 	at com.example.brew.CheckoutScreen.applyCoupon(CheckoutScreen.kt:48)
+12-01 14:22:10.342  7146  7146 E AndroidRuntime: 	... 2 more

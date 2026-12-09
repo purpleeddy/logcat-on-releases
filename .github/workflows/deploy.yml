@@ -30,6 +30,8 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      urls: ${{ steps.changes.outputs.urls }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -40,21 +42,22 @@ jobs:
         with:
           node-version: 20
 
-      # 이 레포의 릴리즈를 dist/releases.json 으로 베이크 (npm 의존성 0)
-      - name: Build releases.json
-        run: node scripts/build-releases.mjs
+      - run: npm ci --ignore-scripts
+
+      - name: Build localized website
+        run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NAVER_SITE_VERIFICATION: ${{ vars.NAVER_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
 
-      - name: Assemble dist
-        run: |
-          cp index.html .nojekyll robots.txt bd7f09c5510dff62fcf2a0addf3aa865.txt google86229c58688d70fc.html dist/
-          cp -r assets video dist/
+      - name: Validate search metadata and links
+        run: npm run check:site
 
-      # SEO: 릴리즈 노트를 정적 HTML 로 베이크(JS 미실행 크롤러 대응) +
-      # JSON-LD 버전 주입 + sitemap.xml 생성
-      - name: Prerender for SEO
-        run: node scripts/prerender.mjs
+      - name: Identify changed search pages
+        id: changes
+        if: github.event_name != 'schedule'
+        run: node scripts/search-changes.mjs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -72,26 +75,21 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-  # IndexNow — 배포 성공 시 참여 검색엔진(Bing·Naver·Yandex·Seznam 등)에
-  # 즉시 색인 핑. api.indexnow.org 한 곳에 보내면 컨소시엄 전체로 전파된다.
-  # (Google 은 IndexNow 미지원 — Search Console sitemap 경로로 커버.)
-  # 핑은 best-effort: 실패해도 배포 결과를 깨뜨리지 않는다(|| true).
+  # Statistics refresh every six hours. Notify search engines on content deployments.
   indexnow:
-    needs: deploy
+    if: github.event_name != 'schedule' && needs.build.outputs.urls != '[]'
+    needs: [build, deploy]
     runs-on: ubuntu-latest
     steps:
-      - name: Ping IndexNow
+      - name: Notify IndexNow
+        env:
+          URLS: ${{ needs.build.outputs.urls }}
         run: |
-          curl -sS -X POST "https://api.indexnow.org/indexnow" \
-            -H "Content-Type: application/json; charset=utf-8" \
-            -d '{
-              "host": "logcaton.com",
-              "key": "bd7f09c5510dff62fcf2a0addf3aa865",
-              "keyLocation": "https://logcaton.com/bd7f09c5510dff62fcf2a0addf3aa865.txt",
-              "urlList": [
-                "https://logcaton.com/",
-                "https://logcaton.com/?lang=ko",
-                "https://logcaton.com/?lang=ja",
-                "https://logcaton.com/?lang=zh"
-              ]
-            }' -w "\nIndexNow HTTP %{http_code}\n" || true
+          jq -nc --argjson urls "$URLS" '{
+            host: "logcaton.com",
+            key: "bd7f09c5510dff62fcf2a0addf3aa865",
+            keyLocation: "https://logcaton.com/bd7f09c5510dff62fcf2a0addf3aa865.txt",
+            urlList: $urls
+          }' | curl --silent --show-error --fail-with-body --retry 2 \
+            -H 'Content-Type: application/json; charset=utf-8' --data-binary @- \
+            -w '\nIndexNow HTTP %{http_code}\n' https://api.indexnow.org/indexnow

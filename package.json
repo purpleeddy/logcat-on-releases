@@ -6,6 +6,10 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node scripts/build-releases.mjs"
+    "build": "node scripts/build-releases.mjs && node scripts/prerender.mjs",
+    "check:site": "node scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.12"
   }
 }

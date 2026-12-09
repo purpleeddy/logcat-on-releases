@@ -135,19 +135,21 @@ nav.stuck{ border-bottom-color:var(--line) }
 :root[data-theme="light"] #themeBtn .sun { display:none }
 :root[data-theme="light"] #themeBtn .moon{ display:block }
 /* 언어 드롭다운 */
+#languagePicker summary{ list-style:none }
+#languagePicker summary::-webkit-details-marker{ display:none }
 #langMenu{
-  position:absolute; right:0; top:calc(100% + 8px); min-width:9rem; z-index:5;
+  position:absolute; inset-inline-end:0; top:calc(100% + 8px); z-index:5;
+  min-width:11rem; max-height:min(65vh,30rem); padding:4px; overflow:auto;
   background:var(--panel); border:1px solid var(--line); border-radius:12px;
-  overflow:hidden; box-shadow:var(--sh-md); list-style:none;
-  opacity:0; transform:translateY(-6px) scale(.98); pointer-events:none; transition:.22s var(--ease);
+  box-shadow:var(--sh-md); list-style:none;
 }
-#langMenu.on{ opacity:1; transform:none; pointer-events:auto }
-#langMenu button{
-  width:100%; text-align:left; padding:10px 15px; border:0; background:transparent;
-  font-family:var(--sans); font-size:13.5px; font-weight:600; color:var(--muted); cursor:pointer; transition:.18s;
+.nav-r > #langMenu:not(.on){ display:none }
+#langMenu a,#langMenu button{
+  display:block; padding:8px 12px; border:0; background:transparent; border-radius:6px; text-decoration:none;
+  font-size:13.5px; font-weight:600; color:var(--muted);
 }
-#langMenu button:hover{ background:color-mix(in srgb, var(--brand) 12%, transparent); color:var(--brand-ink) }
-#langMenu button.sel{ color:var(--brand-ink) }
+#langMenu a:hover,#langMenu a:focus-visible{ background:var(--panel-2); color:var(--text) }
+#langMenu a[aria-current="page"]{ color:var(--brand-ink) }
 
 @media(max-width:600px){
   .wm{ font-size:15.5px; gap:7px }
@@ -491,8 +493,17 @@ section{ position:relative; z-index:1 }
 .eyebrow.mid{ justify-content:center }
 h2{ font-size:clamp(27px,3.5vw,42px); font-weight:800; letter-spacing:-.035em; line-height:1.16 }
 .sub{ color:var(--muted); font-size:16px; line-height:1.72; margin-top:16px; max-width:34em }
-.rv{ opacity:0; transform:translateY(26px); transition:opacity .85s var(--ease), transform .85s var(--ease) }
-.rv.in{ opacity:1; transform:none }
+.reveal .rv{ opacity:0; transform:translateY(26px); transition:opacity .85s var(--ease), transform .85s var(--ease) }
+.reveal .rv.in{ opacity:1; transform:none }
+
+:root:not(.reveal) .sc-item p{ max-height:none; opacity:1; margin-top:8px }
+.guide-links{ padding-bottom:84px; scroll-margin-top:84px }
+.guide-links h2{ font-size:clamp(23px,3vw,32px) }
+.guide-links ul{ list-style:none; margin-top:18px; display:grid; gap:12px }
+.guide-links a{ color:var(--brand-ink); text-underline-offset:4px }
+html[dir="rtl"] h1,html[lang="hi"] h1{ line-height:1.4; letter-spacing:normal }
+html[dir="rtl"] .dv,html[dir="rtl"] .arow,html[dir="rtl"] .app-preview{ direction:ltr }
+#download,#latest-assets,#releases{ scroll-margin-top:80px }
 
 /* ---------- 스티키 기능 쇼케이스 ---------- */
 .showcase{ padding:118px 0 126px }
@@ -500,12 +511,12 @@ h2{ font-size:clamp(27px,3.5vw,42px); font-weight:800; letter-spacing:-.035em; l
 @media(max-width:960px){ .sc-grid{ grid-template-columns:1fr; gap:28px } }
 .sc-list{ display:flex; flex-direction:column; gap:5px; position:sticky; top:96px }
 @media(max-width:960px){ .sc-list{ position:static } }
-.sc-item{ border-left:2px solid var(--line); padding:16px 0 16px 20px; cursor:pointer; opacity:.42; transition:border-color .35s, opacity .35s }
-.sc-item.on{ border-left-color:var(--brand); opacity:1 }
+.sc-item{ border-inline-start:2px solid var(--line); padding:16px 0; padding-inline-start:20px; cursor:pointer; opacity:.42; transition:border-color .35s, opacity .35s }
+.sc-item.on{ border-inline-start-color:var(--brand); opacity:1 }
 .sc-item h3{ font-size:17px; font-weight:700; letter-spacing:-.02em }
 .sc-item p{ font-size:13.5px; line-height:1.68; color:var(--muted);
   max-height:0; opacity:0; overflow:hidden; transition:max-height .45s var(--ease), opacity .3s, margin-top .45s }
-.sc-item.on p{ max-height:100px; opacity:1; margin-top:8px }
+.sc-item.on p{ max-height:16em; opacity:1; margin-top:8px }
 .sc-stage{
   position:sticky; top:96px; border-radius:14px; overflow:hidden;
   border:1px solid var(--line); background:var(--chrome); aspect-ratio:1600/1005; box-shadow:var(--sh-lg);
@@ -730,7 +741,7 @@ a.pill.cta{ color:var(--cta-tx) }
 
 /* ============================================================
    릴리즈 노트 — app.js / prerender.mjs 가 찍는 마크업의 스타일.
-   두 파일의 render* 는 이 클래스 이름에 1:1 로 묶여 있으므로 함께 고칠 것.
+   정적 빌드와 브라우저 미리보기는 assets/release-view.js 를 공유한다.
    ============================================================ */
 .rel{ padding:0 0 126px }
 .rel-head{ display:flex; align-items:center; margin-bottom:34px }

@@ -1,4 +1,4 @@
-// i18n.js — 페이지 UI 문자열 사전 (en · ko · ja · zh-CN).
+// Base website translations. Additional dictionaries live in assets/locales/.
 // 값에 HTML(<br>, <em>, <b> 등)을 포함할 수 있으므로 적용 시 innerHTML 사용 —
 // 사전은 이 레포의 코드 자체이므로 신뢰 경계 안.
 // ja/zh 는 1차 번역(네이티브 검수 전) — 어색한 표현 제보는 이슈로.
@@ -10,7 +10,7 @@
 //     — 실제 앱이 영어로 표시하므로 번역하면 화면과 달라진다.
 //   · 섹션 eyebrow (Features / Details / See it work / Download)
 //     — 기존 Latest·Assets 를 전 언어 영문으로 두는 규칙과 동일.
-//   · 릴리즈 노트 본문 — GitHub 릴리즈 원문(한국어)이 콘텐츠 언어다.
+//   · 릴리즈 노트 본문 — GitHub에 게시한 원문을 표시한다.
 
 export const STRINGS = {
   ko: {
@@ -31,8 +31,7 @@ export const STRINGS = {
     // 용어는 앱의 시그널 그룹 이름(Crash / ANR / Native crash)을 따른다.
     // "점프"는 헤드라인이 이미 쓰므로 여기서는 "이동" — features.signal.desc 와도 일치.
     'hero.lede':
-      '크래시와 ANR, 네이티브 크래시까지 발생 즉시 미니맵과 타임라인에 표시합니다. ' +
-      '클릭 한 번이면 그 지점으로 이동합니다. 대용량 로그도 끊김 없이 흐릅니다.',
+      'LogcatOn은 데스크톱에서 쓰는 안드로이드 로그캣 뷰어입니다. 앱을 선택하면 재시작 후에도 해당 앱의 로그만 보입니다. 미니맵에서 크래시나 ANR을 클릭해 그 줄로 이동하세요.',
     'hero.meta': '무료 · 계정 필요 없음 · <b>{size}</b>',
 
     'band.heading': '편집 없는 실제 화면입니다',
@@ -116,8 +115,7 @@ export const STRINGS = {
     'hero.badge': '{tag} · macOS · Windows · Linux',
     'hero.heading': 'Jump straight to<br>the <em>one line</em><br>that matters.',
     'hero.lede':
-      'Crashes, ANRs, even native crashes land on the minimap and timeline the moment they happen. ' +
-      'One click takes you there. Large logs keep flowing without a stutter.',
+      'LogcatOn is a desktop Android logcat viewer. Follow one app across restarts and jump from a crash or ANR on the minimap straight to its log line.',
     'hero.meta': 'Free · No account needed · <b>{size}</b>',
 
     'band.heading': 'Real screen, no edits',
@@ -205,8 +203,7 @@ export const STRINGS = {
     'hero.badge': '{tag} · macOS · Windows · Linux',
     'hero.heading': '押し寄せるログの中から<br><em>その一行</em>に<br>すぐジャンプ。',
     'hero.lede':
-      'クラッシュや ANR、ネイティブクラッシュまで、発生した瞬間にミニマップとタイムラインへ表示。' +
-      'クリック一回でその地点へ移動します。大量のログも途切れず流れます。',
+      'LogcatOn はデスクトップ用の Android Logcat ビューアです。アプリの再起動後もログを追跡でき、ミニマップのクラッシュや ANR をクリックすると該当行に移動します。',
     'hero.meta': '無料・アカウント不要・<b>{size}</b>',
 
     'band.heading': '編集なし、実際の画面です',
@@ -294,8 +291,7 @@ export const STRINGS = {
     'hero.badge': '{tag} · macOS · Windows · Linux',
     'hero.heading': '在海量日志中<br>直接跳到<br><em>关键的那一行</em>。',
     'hero.lede':
-      '崩溃、ANR，乃至原生崩溃，都会在发生的瞬间标注到迷你地图和时间线上。' +
-      '点击一下即可跳转过去。大量日志也能流畅滚动。',
+      'LogcatOn 是一款桌面端 Android Logcat 日志查看器。应用重启后仍能跟踪它的日志，点击缩略图上的崩溃或 ANR 标记即可跳到对应的日志行。',
     'hero.meta': '免费 · 无需账号 · <b>{size}</b>',
 
     'band.heading': '未经剪辑的真实画面',
@@ -363,5 +359,6 @@ export const STRINGS = {
   },
 };
 
+// These exports are also used by clients that cached the original query-based page.
 export const LANG_NAMES = { en: 'English', ko: '한국어', ja: '日本語', zh: '简体中文' };
 export const OS_NAMES = { macos: 'macOS', windows: 'Windows', linux: 'Linux' };
