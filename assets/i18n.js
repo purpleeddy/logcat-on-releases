@@ -14,11 +14,8 @@
 
 export const STRINGS = {
   ko: {
-    'meta.title': 'LogcatOn — 안드로이드 로그캣 뷰어 · macOS/Windows/Linux 무료',
-    'meta.description':
-      '빠른 멀티플랫폼 안드로이드 로그캣 뷰어. 앱 선택만으로 PID/TID 자동 필터, ' +
-      '32종 시그널 강조(크래시·ANR·네이티브 크래시·메모리), 정규식 검색과 북마크. ' +
-      'macOS·Windows·Linux 무료 다운로드.',
+    'meta.title': 'LogcatOn | 안드로이드 로그캣 뷰어 · 무료 다운로드',
+    'meta.description': '앱을 재시작해도 해당 앱의 로그만 보세요. 미니맵에서 크래시와 ANR을 클릭하면 해당 줄로 바로 이동합니다. macOS·Windows·Linux용 무료 로그캣 뷰어.',
 
     'nav.download': '다운로드',
     'nav.language': '언어 선택',
@@ -27,11 +24,8 @@ export const STRINGS = {
     'theme.toggle': '테마 전환',
 
     'hero.badge': '{tag} · macOS · Windows · Linux',
-    'hero.heading': '쏟아지는 로그 속에서<br><em>그 한 줄</em>로<br>바로 점프.',
-    // 용어는 앱의 시그널 그룹 이름(Crash / ANR / Native crash)을 따른다.
-    // "점프"는 헤드라인이 이미 쓰므로 여기서는 "이동" — features.signal.desc 와도 일치.
-    'hero.lede':
-      'LogcatOn은 데스크톱에서 쓰는 안드로이드 로그캣 뷰어입니다. 앱을 선택하면 재시작 후에도 해당 앱의 로그만 보입니다. 미니맵에서 크래시나 ANR을 클릭해 그 줄로 이동하세요.',
+    'hero.heading': '내 앱의 로그만.<br><em>크래시가 난 줄</em>로<br>바로 이동.',
+    'hero.lede': 'LogcatOn은 무료 데스크톱 안드로이드 로그캣 뷰어입니다. USB 디버깅을 켠 기기나 에뮬레이터를 연결하고 앱을 고르세요. 앱을 재시작해도 필터가 유지되고, 크래시와 ANR은 미니맵에서 바로 찾을 수 있습니다.',
     'hero.meta': '무료 · 계정 필요 없음 · <b>{size}</b>',
 
     'band.heading': '편집 없는 실제 화면입니다',
@@ -40,7 +34,7 @@ export const STRINGS = {
     'band.caption': '실제 화면 녹화 · 23초 · 무음 · 편집 없음',
 
     'features.heading': '실제 디버깅 방식에<br>맞춰 설계했습니다',
-    'features.sub': '기능을 나열하지 않았습니다. 로그를 읽는 순서 그대로 화면을 짰습니다.',
+    'features.sub': '앱 하나를 선택하고, 필요한 로그를 찾고, 크래시가 난 위치를 바로 확인하세요.',
     'features.app.title': '그 앱의 로그만, 깔끔하게',
     'features.app.desc': '앱을 선택하면 그 앱의 로그만, 재시작해도 그대로. APK·AAB·XAPK 를 끌어다 놓아 설치하고 실행·강제 종료까지 한곳에서.',
     'features.filter.title': '원하는 줄만, 골라서 보기',
@@ -100,11 +94,8 @@ export const STRINGS = {
   },
 
   en: {
-    'meta.title': 'LogcatOn — Android Logcat Viewer for macOS, Windows & Linux (Free)',
-    'meta.description':
-      'Fast multi-platform Android logcat viewer. Pick an app and PID/TID filter themselves, ' +
-      '32 built-in signal highlights (crash, ANR, native crash, memory), regex search and bookmarks. ' +
-      'Free download for macOS, Windows and Linux.',
+    'meta.title': 'LogcatOn | Free Android Logcat Viewer',
+    'meta.description': 'Follow one Android app’s logs across restarts and jump straight to crashes and ANRs. Free desktop logcat viewer for macOS, Windows, and Linux.',
 
     'nav.download': 'Download',
     'nav.language': 'Select language',
@@ -113,9 +104,8 @@ export const STRINGS = {
     'theme.toggle': 'Toggle theme',
 
     'hero.badge': '{tag} · macOS · Windows · Linux',
-    'hero.heading': 'Jump straight to<br>the <em>one line</em><br>that matters.',
-    'hero.lede':
-      'LogcatOn is a desktop Android logcat viewer. Follow one app across restarts and jump from a crash or ANR on the minimap straight to its log line.',
+    'hero.heading': 'Follow your app.<br>Jump to <em>the crash.</em>',
+    'hero.lede': 'LogcatOn is a free desktop Android logcat viewer. Connect a device or emulator and pick an app. Its logs stay in view across restarts, and one click on the minimap takes you to a crash or ANR.',
     'hero.meta': 'Free · No account needed · <b>{size}</b>',
 
     'band.heading': 'Real screen, no edits',
@@ -124,7 +114,7 @@ export const STRINGS = {
     'band.caption': 'Screen recording · 23s · silent · unedited',
 
     'features.heading': 'Built for the way<br>you actually debug',
-    'features.sub': "We didn't list features. We laid out the screen in the order you read logs.",
+    'features.sub': 'Pick an app, narrow down its logs, and jump to the crash from the minimap.',
     'features.app.title': 'Only the app you care about',
     'features.app.desc': 'Pick an app and see just its logs, even across restarts. Drag in an APK, AAB or XAPK to install, then launch or force-stop from the same place.',
     'features.filter.title': 'Narrow down to the lines you want',
@@ -189,10 +179,7 @@ export const STRINGS = {
 
   ja: {
     'meta.title': 'LogcatOn — Android Logcat ビューア · macOS/Windows/Linux 無料',
-    'meta.description':
-      '高速なマルチプラットフォーム Android Logcat ビューア。アプリを選ぶだけで PID/TID を自動フィルタ、' +
-      '32 種のシグナル強調（クラッシュ・ANR・ネイティブクラッシュ・メモリ）、正規表現検索とブックマーク。' +
-      'macOS・Windows・Linux 無料ダウンロード。',
+    'meta.description': 'Android アプリの再起動後も、そのアプリのログを追跡できます。ミニマップのクラッシュや ANR をクリックして該当行へ。macOS・Windows・Linux で無料。',
 
     'nav.download': 'ダウンロード',
     'nav.language': '言語を選択',
@@ -277,10 +264,7 @@ export const STRINGS = {
 
   zh: {
     'meta.title': 'LogcatOn — Android Logcat 查看器 · macOS/Windows/Linux 免费',
-    'meta.description':
-      '快速的跨平台 Android Logcat 查看器。选择应用即自动过滤 PID/TID，' +
-      '32 种信号高亮（崩溃、ANR、原生崩溃、内存），正则搜索与书签。' +
-      'macOS、Windows、Linux 免费下载。',
+    'meta.description': 'Android 应用重启后，仍可只查看该应用的日志。点击缩略图上的崩溃或 ANR 标记，直接跳到对应行。适用于 macOS、Windows 和 Linux，免费下载。',
 
     'nav.download': '下载',
     'nav.language': '选择语言',

@@ -1,6 +1,6 @@
 export default {
   'meta.title': 'LogcatOn — عارض logcat مجاني لسجلات Android على macOS وWindows وLinux',
-  'meta.description': 'اختر تطبيق Android لتصفية سجلات logcat تلقائيًا حسب PID/TID. ترصد 32 إشارة الأعطال وحالات ANR وأعطال الشيفرة الأصلية ومشكلات الذاكرة. ابحث بالتعبيرات النمطية واحفظ السطور المهمة.',
+  'meta.description': 'تابع سجلات تطبيق Android بعد إعادة تشغيله، وانتقل مباشرةً إلى سطر العطل أو حالة عدم الاستجابة (ANR). تنزيل مجاني لأنظمة macOS وWindows وLinux.',
 
   'nav.download': 'تنزيل',
   'nav.language': 'اختيار اللغة',

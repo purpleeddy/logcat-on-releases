@@ -1,6 +1,6 @@
 export default {
   'meta.title': 'LogcatOn — Visor gratuito de logcat de Android para macOS, Windows y Linux',
-  'meta.description': 'Elige una app para filtrar los registros de Android por PID y TID. Detecta fallos y ANR con 32 señales, busca con expresiones regulares y añade marcadores.',
+  'meta.description': 'Sigue los registros de una app Android aunque se reinicie y salta a la línea de cada fallo o ANR. Descarga gratis para macOS, Windows y Linux.',
 
   'nav.download': 'Descargar',
   'nav.language': 'Elegir idioma',

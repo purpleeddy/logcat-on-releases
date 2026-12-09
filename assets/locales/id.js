@@ -1,6 +1,6 @@
 export default {
   'meta.title': 'LogcatOn — Penampil Logcat Android Gratis untuk macOS, Windows, dan Linux',
-  'meta.description': 'Baca logcat Android dengan filter PID/TID otomatis, pencarian regex, dan bookmark. Lacak crash, ANR, crash native, dan masalah memori dengan 32 sinyal bawaan.',
+  'meta.description': 'Ikuti log satu aplikasi Android meski aplikasi dimulai ulang. Langsung buka baris log untuk crash atau ANR. Unduh gratis untuk macOS, Windows, dan Linux.',
 
   'nav.download': 'Unduh',
   'nav.language': 'Pilih bahasa',

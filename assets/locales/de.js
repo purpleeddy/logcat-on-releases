@@ -1,6 +1,6 @@
 export default {
   'meta.title': 'LogcatOn — Kostenloser Android-Logcat-Viewer für macOS, Windows und Linux',
-  'meta.description': 'Wähle eine Android-App und LogcatOn filtert ihre Logs nach PID und TID. 32 Signalregeln markieren Abstürze und ANRs. Suche per Regex und setze Lesezeichen.',
+  'meta.description': 'Verfolge die Logs einer Android-App auch nach einem Neustart. Springe direkt zur Zeile mit dem Absturz oder ANR. Kostenlos für macOS, Windows und Linux.',
 
   'nav.download': 'Herunterladen',
   'nav.language': 'Sprache wählen',

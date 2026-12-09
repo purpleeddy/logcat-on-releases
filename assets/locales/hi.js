@@ -1,6 +1,6 @@
 export default {
   'meta.title': 'LogcatOn — macOS, Windows और Linux के लिए मुफ़्त Android Logcat व्यूअर',
-  'meta.description': 'Android logcat में ऐप चुनते ही लॉग PID/TID से फ़िल्टर होते हैं। 32 सिग्नल क्रैश, ANR, नेटिव क्रैश और मेमोरी की दिक्कतें दिखाते हैं। regex से खोजें और बुकमार्क लगाएँ।',
+  'meta.description': 'ऐप रीस्टार्ट होने के बाद भी उसी Android ऐप के लॉग देखें और सीधे क्रैश या ANR की लाइन पर जाएँ। macOS, Windows और Linux के लिए मुफ़्त।',
 
   'nav.download': 'डाउनलोड करें',
   'nav.language': 'भाषा चुनें',

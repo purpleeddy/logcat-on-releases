@@ -1,6 +1,6 @@
 export default {
   'meta.title': 'LogcatOn — 免費 Android Logcat 檢視器，支援 macOS、Windows 與 Linux',
-  'meta.description': '在電腦上查看 Android logcat 日誌。選取應用程式後自動依 PID/TID 篩選，內建 32 種訊號可標出崩潰、ANR、原生程式碼崩潰與記憶體問題，也支援正規表示式搜尋與書籤。免費下載 macOS、Windows 或 Linux 版。',
+  'meta.description': 'Android 應用程式重新啟動後，仍可追蹤同一個應用程式的記錄。從迷你地圖直接跳到當機或 ANR 的那一行。適用於 macOS、Windows 和 Linux，免費下載。',
 
   'nav.download': '下載',
   'nav.language': '選擇語言',

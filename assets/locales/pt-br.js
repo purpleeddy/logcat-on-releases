@@ -1,6 +1,6 @@
 export default {
   'meta.title': 'LogcatOn — Visualizador gratuito de logcat do Android para macOS, Windows e Linux',
-  'meta.description': 'Escolha um app e filtre os logs do Android por PID e TID. Identifique falhas e ANRs com 32 sinais, pesquise com expressões regulares e use marcadores.',
+  'meta.description': 'Acompanhe os logs de um app Android mesmo após reiniciá-lo. Vá direto à linha da falha ou do ANR. Baixe grátis para macOS, Windows e Linux.',
 
   'nav.download': 'Baixar',
   'nav.language': 'Escolher idioma',

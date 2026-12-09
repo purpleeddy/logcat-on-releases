@@ -1,6 +1,6 @@
 export default {
   'meta.title': 'LogcatOn — Lecteur de logs Android (logcat) pour macOS, Windows et Linux',
-  'meta.description': 'Choisissez une appli Android pour filtrer ses logs par PID et TID. Repérez les plantages et les ANR grâce à 32 signaux, cherchez par regex et ajoutez des marque-pages.',
+  'meta.description': 'Suivez les logs d’une appli Android après son redémarrage. Accédez à la ligne du plantage ou de l’ANR. Gratuit pour macOS, Windows et Linux.',
 
   'nav.download': 'Télécharger',
   'nav.language': 'Choisir la langue',

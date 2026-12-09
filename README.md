@@ -5,8 +5,8 @@
 <h1 align="center">LogcatOn</h1>
 
 <p align="center">
-  <strong>Blazing-fast Android logcat viewer for macOS · Windows · Linux</strong><br>
-  Pick your app — the noise disappears.
+  <strong>Free Android logcat viewer for macOS · Windows · Linux</strong><br>
+  Follow one app across restarts. Jump to the exact line when it crashes or stops responding.
 </p>
 
 <p align="center">
