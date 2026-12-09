@@ -10,15 +10,15 @@
 </p>
 
 <p align="center">
-  <a href="https://purpleeddy.github.io/logcat-on-releases/"><img alt="Release" src="https://img.shields.io/github/v/release/purpleeddy/logcat-on-releases?display_name=tag&sort=semver"></a>
+  <a href="https://logcaton.com/"><img alt="Release" src="https://img.shields.io/github/v/release/purpleeddy/logcat-on-releases?display_name=tag&sort=semver"></a>
   <a href="https://github.com/purpleeddy/logcat-on-releases/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/purpleeddy/logcat-on-releases/total"></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Free%20(Proprietary%20EULA)-blue"></a>
-  <a href="https://purpleeddy.github.io/logcat-on-releases/"><img alt="Website" src="https://img.shields.io/badge/website-logcaton-E67E22"></a>
+  <a href="https://logcaton.com/"><img alt="Website" src="https://img.shields.io/badge/website-logcaton-E67E22"></a>
 </p>
 
 <p align="center">
-  <a href="https://purpleeddy.github.io/logcat-on-releases/"><strong>⬇️ Download</strong></a>
+  <a href="https://logcaton.com/"><strong>⬇️ Download</strong></a>
   ·
   <a href="https://github.com/purpleeddy/logcat-on-releases/releases">All releases</a>
   ·
@@ -62,7 +62,7 @@
 </tr>
 </table>
 
-More screens on the [website](https://purpleeddy.github.io/logcat-on-releases/).
+More screens on the [website](https://logcaton.com/).
 
 ## All features
 
@@ -76,7 +76,7 @@ More screens on the [website](https://purpleeddy.github.io/logcat-on-releases/).
 
 ## Install
 
-Download the build for your OS from the **[website](https://purpleeddy.github.io/logcat-on-releases/)** or the [Releases](https://github.com/purpleeddy/logcat-on-releases/releases) page. Updates are delivered in the app.
+Download the build for your OS from the **[website](https://logcaton.com/)** or the [Releases](https://github.com/purpleeddy/logcat-on-releases/releases) page. Updates are delivered in the app.
 
 | Platform | Installer | Portable |
 |---|---|---|
