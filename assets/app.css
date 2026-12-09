@@ -137,19 +137,29 @@ nav.stuck{ border-bottom-color:var(--line) }
 /* 언어 드롭다운 */
 #languagePicker summary{ list-style:none }
 #languagePicker summary::-webkit-details-marker{ display:none }
-#langMenu{
-  position:absolute; inset-inline-end:0; top:calc(100% + 8px); z-index:5;
-  min-width:11rem; max-height:min(65vh,30rem); padding:4px; overflow:auto;
-  background:var(--panel); border:1px solid var(--line); border-radius:12px;
-  box-shadow:var(--sh-md); list-style:none;
+#languagePicker .language-caret{ width:12px; height:12px }
+#languagePicker[open] summary{ border-color:var(--line-2); color:var(--text) }
+#languagePicker[open] .language-caret{ transform:rotate(180deg) }
+.language-panel{
+  position:absolute; inset-inline-end:0; top:calc(100% + 10px); z-index:5;
+  width:min(21rem,calc(100vw - 32px)); max-height:min(70vh,26rem); padding:10px; overflow:auto;
+  background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:var(--sh-md);
 }
+.language-panel p{
+  margin:0 4px 6px; padding:3px 5px 8px; border-bottom:1px solid var(--line);
+  color:var(--muted); font-size:12px; font-weight:600;
+}
+#langMenu{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; list-style:none }
+.nav-r > #langMenu{ position:absolute; inset-inline-end:0; top:calc(100% + 8px); background:var(--panel) }
 .nav-r > #langMenu:not(.on){ display:none }
 #langMenu a,#langMenu button{
-  display:block; padding:8px 12px; border:0; background:transparent; border-radius:6px; text-decoration:none;
-  font-size:13.5px; font-weight:600; color:var(--muted);
+  display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:36px;
+  padding:6px 9px; border:0; background:transparent; border-radius:8px; text-decoration:none;
+  font-size:13px; line-height:1.35; font-weight:600; color:var(--muted);
 }
 #langMenu a:hover,#langMenu a:focus-visible{ background:var(--panel-2); color:var(--text) }
-#langMenu a[aria-current="page"]{ color:var(--brand-ink) }
+#langMenu a[aria-current="page"]{ background:color-mix(in srgb,var(--brand) 13%,transparent); color:var(--brand-ink) }
+#langMenu svg{ width:14px; height:14px; flex:none }
 
 @media(max-width:600px){
   .wm{ font-size:15.5px; gap:7px }
@@ -157,7 +167,7 @@ nav.stuck{ border-bottom-color:var(--line) }
   .nav-r{ gap:6px }
   .nav-r .pill{ padding:8px; gap:5px }
   #themeBtn{ width:33px; padding:8px 0 }
-  #langToggleLabel,.nav-download span,.star-label{ display:none }
+  #langToggleLabel,#languagePicker .language-caret,.nav-download span,.star-label{ display:none }
   #githubStarCount{ padding-left:0; border-left:0 }
 }
 

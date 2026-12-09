@@ -78,13 +78,17 @@
     </button>
     <details id="languagePicker">
       <summary class="pill" id="langToggle" data-i18n-title="nav.language" title="Select language" aria-label="Select language">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a15 15 0 0 1 0 19a15 15 0 0 1 0-19z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a15 15 0 0 1 0 19a15 15 0 0 1 0-19z"/></svg>
         <span id="langToggleLabel">English</span>
+        <svg class="language-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
       </summary>
-      <ul id="langMenu">
-        <li><a href="/" data-lang="en" lang="en" hreflang="en">English</a></li>
-        <li><a href="/ko/" data-lang="ko" lang="ko" hreflang="ko">한국어</a></li>
-      </ul>
+      <div class="language-panel">
+        <p data-i18n="nav.language">Select language</p>
+        <ul id="langMenu">
+          <li><a href="/" data-lang="en" lang="en" hreflang="en" aria-current="page"><bdi>English</bdi></a></li>
+          <li><a href="/ko/" data-lang="ko" lang="ko" hreflang="ko"><bdi>한국어</bdi></a></li>
+        </ul>
+      </div>
     </details>
     <a class="pill github-star" id="githubStars" href="https://github.com/purpleeddy/logcat-on-releases" target="_blank" rel="noopener" title="Star on GitHub" aria-label="Star on GitHub">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.3-5.7-3-5.7 3 1.1-6.3L3.2 9.6l6.3-.9Z"/></svg>

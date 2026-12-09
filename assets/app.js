@@ -1,7 +1,6 @@
 import { locales, loadStrings, matchLocale, legacyDestination } from './site-locales.js';
 import { escapeHtml, humanSize, renderReleaseList } from './release-view.js';
 
-const LANG_KEY = 'logcaton.lang';
 const THEME_KEY = 'logcaton.theme';
 // GoatCounter 사이트 코드. 공개 화면에서 방문수를 숨겨도 집계는 계속한다.
 const GOATCOUNTER_CODE = 'logcaton';
@@ -587,18 +586,11 @@ function setupLangMenu() {
   const links = [...picker.querySelectorAll('[data-lang]')];
   const url = new URL(location.href);
   url.searchParams.delete('lang');
-  let saved;
-  try { saved = localStorage.getItem(LANG_KEY); } catch { /* storage optional */ }
-  const preferred = [saved, ...navigator.languages].map(matchLocale).find(Boolean);
   for (const link of links) {
     const target = new URL(link.href);
     target.search = url.search;
     target.hash = url.hash;
     link.href = target.href;
-    if (link.dataset.lang === preferred?.id) $('langMenu').prepend(link.closest('li'));
-    link.addEventListener('click', () => {
-      try { localStorage.setItem(LANG_KEY, link.dataset.lang); } catch { /* storage optional */ }
-    });
   }
   // The hash can change after the menu was first built.
   picker.addEventListener('toggle', () => {

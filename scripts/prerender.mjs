@@ -95,8 +95,11 @@ function writeContent(doc, locale, strings) {
     el.setAttribute('alt', imageAlts[locale.id][el.dataset.siteImage]);
   }
   byId('langToggleLabel').textContent = locale.name;
-  byId('langMenu').innerHTML = locales.map(item =>
-    `<li><a href="${item.path}" data-lang="${item.id}" lang="${item.tag}" hreflang="${item.tag}" dir="auto"${item === locale ? ' aria-current="page"' : ''}>${escapeHtml(item.name)}</a></li>`).join('\n');
+  byId('langMenu').innerHTML = locales.map(item => {
+    const current = item === locale;
+    const mark = current ? '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>' : '';
+    return `<li><a href="${item.path}" data-lang="${item.id}" lang="${item.tag}" hreflang="${item.tag}"${current ? ' aria-current="page"' : ''}><bdi>${escapeHtml(item.name)}</bdi>${mark}</a></li>`;
+  }).join('\n');
   const guideLang = locale.tag === 'ko' ? 'ko' : 'en';
   byId('guidesTitle').textContent = locale.guides;
   byId('guideLinks').innerHTML = guidePages.filter(guide => guide.lang === guideLang).map(guide =>
