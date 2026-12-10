@@ -2,6 +2,7 @@ import { locales, loadStrings, matchLocale, legacyDestination } from './site-loc
 import { escapeHtml, humanSize, renderReleaseList } from './release-view.js';
 
 const THEME_KEY = 'logcaton.theme';
+const LANGUAGE_KEY = 'logcaton.lang';
 // GoatCounter 사이트 코드. 공개 화면에서 방문수를 숨겨도 집계는 계속한다.
 const GOATCOUNTER_CODE = 'logcaton';
 const THEME_COLOR = { dark: '#07080B', light: '#FFFCF4' };
@@ -584,6 +585,19 @@ function setupLangMenu() {
     return;
   }
   const links = [...picker.querySelectorAll('[data-lang]')];
+  const choice = $('languageSuggestion');
+  let saved;
+  try { saved = localStorage.getItem(LANGUAGE_KEY); } catch { /* storage optional */ }
+  const preferred = [saved, ...navigator.languages].map(matchLocale).find(Boolean);
+  if (locale.id === 'en' && preferred?.suggestion && choice) {
+    choice.href = preferred.path;
+    choice.lang = preferred.tag;
+    choice.hreflang = preferred.tag;
+    choice.dataset.lang = preferred.id;
+    choice.textContent = preferred.suggestion;
+    choice.hidden = false;
+    links.push(choice);
+  }
   const url = new URL(location.href);
   url.searchParams.delete('lang');
   for (const link of links) {
@@ -591,6 +605,10 @@ function setupLangMenu() {
     target.search = url.search;
     target.hash = url.hash;
     link.href = target.href;
+    link.addEventListener('click', () => {
+      link.hash = location.hash;
+      try { localStorage.setItem(LANGUAGE_KEY, link.dataset.lang); } catch { /* storage optional */ }
+    });
   }
   // The hash can change after the menu was first built.
   picker.addEventListener('toggle', () => {

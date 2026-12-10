@@ -507,6 +507,9 @@ h2{ font-size:clamp(27px,3.5vw,42px); font-weight:800; letter-spacing:-.035em; l
 .reveal .rv.in{ opacity:1; transform:none }
 
 :root:not(.reveal) .sc-item p{ max-height:none; opacity:1; margin-top:8px }
+.language-suggestion{ display:table; margin-top:16px; color:var(--muted); font-size:13px; text-underline-offset:3px }
+.language-suggestion:hover{ color:var(--brand-ink) }
+.language-suggestion[hidden]{ display:none }
 .guide-links{ padding-bottom:84px; scroll-margin-top:84px }
 .guide-links h2{ font-size:clamp(23px,3vw,32px) }
 .guide-links ul{ list-style:none; margin-top:18px; display:grid; gap:12px }

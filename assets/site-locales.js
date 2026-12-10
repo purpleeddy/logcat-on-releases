@@ -1,17 +1,17 @@
 // Paths identify published translations. English at / also serves the x-default audience.
 export const locales = [
   { id: 'en', tag: 'en', path: '/', name: 'English', og: 'en_US', guides: 'Debugging guides' },
-  { id: 'ko', tag: 'ko', path: '/ko/', name: '한국어', og: 'ko_KR', guides: '안드로이드 디버깅 가이드' },
-  { id: 'ja', tag: 'ja', path: '/ja/', name: '日本語', og: 'ja_JP', guides: 'デバッグガイド' },
-  { id: 'zh', tag: 'zh-Hans', path: '/zh-hans/', name: '简体中文', og: 'zh_CN', guides: '调试指南' },
-  { id: 'zh-hant', tag: 'zh-Hant', path: '/zh-hant/', name: '繁體中文', og: 'zh_TW', guides: '除錯指南' },
-  { id: 'es', tag: 'es', path: '/es/', name: 'Español', og: 'es_ES', guides: 'Guías de depuración' },
-  { id: 'pt-br', tag: 'pt-BR', path: '/pt-br/', name: 'Português (Brasil)', og: 'pt_BR', guides: 'Guias de depuração' },
-  { id: 'fr', tag: 'fr', path: '/fr/', name: 'Français', og: 'fr_FR', guides: 'Guides de débogage' },
-  { id: 'de', tag: 'de', path: '/de/', name: 'Deutsch', og: 'de_DE', guides: 'Anleitungen zur Fehlersuche' },
-  { id: 'id', tag: 'id', path: '/id/', name: 'Bahasa Indonesia', og: 'id_ID', guides: 'Panduan debugging' },
-  { id: 'hi', tag: 'hi', path: '/hi/', name: 'हिन्दी', og: 'hi_IN', guides: 'डीबगिंग गाइड' },
-  { id: 'ar', tag: 'ar', path: '/ar/', name: 'العربية', og: 'ar_SA', dir: 'rtl', guides: 'أدلة تصحيح الأخطاء' },
+  { id: 'ko', tag: 'ko', path: '/ko/', name: '한국어', og: 'ko_KR', suggestion: '한국어로 보기', guides: '안드로이드 디버깅 가이드' },
+  { id: 'ja', tag: 'ja', path: '/ja/', name: '日本語', og: 'ja_JP', suggestion: '日本語で見る', guides: 'デバッグガイド' },
+  { id: 'zh', tag: 'zh-Hans', path: '/zh-hans/', name: '简体中文', og: 'zh_CN', suggestion: '查看简体中文版', guides: '调试指南' },
+  { id: 'zh-hant', tag: 'zh-Hant', path: '/zh-hant/', name: '繁體中文', og: 'zh_TW', suggestion: '查看繁體中文版', guides: '除錯指南' },
+  { id: 'es', tag: 'es', path: '/es/', name: 'Español', og: 'es_ES', suggestion: 'Ver en español', guides: 'Guías de depuración' },
+  { id: 'pt-br', tag: 'pt-BR', path: '/pt-br/', name: 'Português (Brasil)', og: 'pt_BR', suggestion: 'Ver em português', guides: 'Guias de depuração' },
+  { id: 'fr', tag: 'fr', path: '/fr/', name: 'Français', og: 'fr_FR', suggestion: 'Voir en français', guides: 'Guides de débogage' },
+  { id: 'de', tag: 'de', path: '/de/', name: 'Deutsch', og: 'de_DE', suggestion: 'Auf Deutsch ansehen', guides: 'Anleitungen zur Fehlersuche' },
+  { id: 'id', tag: 'id', path: '/id/', name: 'Bahasa Indonesia', og: 'id_ID', suggestion: 'Lihat dalam bahasa Indonesia', guides: 'Panduan debugging' },
+  { id: 'hi', tag: 'hi', path: '/hi/', name: 'हिन्दी', og: 'hi_IN', suggestion: 'हिन्दी में देखें', guides: 'डीबगिंग गाइड' },
+  { id: 'ar', tag: 'ar', path: '/ar/', name: 'العربية', og: 'ar_SA', dir: 'rtl', suggestion: 'عرض بالعربية', guides: 'أدلة تصحيح الأخطاء' },
 ];
 
 export function matchLocale(value) {
