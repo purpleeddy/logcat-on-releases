@@ -81,10 +81,11 @@ function applyDynamicText() {
   const badge = $('heroBadge');
   if (badge && latest) badge.textContent = t('hero.badge').replace('{tag}', latest.tag);
 
+  if (latest && $('downloadVersion')) $('downloadVersion').textContent = latest.tag + ' ·';
   const meta = $('primaryDownloadMeta');
   if (meta && latest) {
     const primary = state.os ? latest.primary[state.os] : null;
-    meta.innerHTML = t('hero.meta').replace('{size}', primary ? humanSize(primary.sizeBytes) : escapeHtml(latest.tag));
+    meta.innerHTML = t('hero.meta').replace('{size}', primary?.sizeBytes ? humanSize(primary.sizeBytes) : escapeHtml(latest.tag));
   }
 }
 
@@ -109,6 +110,13 @@ function render() {
 
   renderDownloadButton(latest, downloadEl);
   renderOsCards(latest);
+  const files = document.querySelector('#latest-assets details');
+  if (files) {
+    if (location.hash === '#latest-assets') files.open = true;
+    for (const link of document.querySelectorAll('a[href="#latest-assets"]')) {
+      link.addEventListener('click', () => { files.open = true; });
+    }
+  }
   applyDynamicText();
 }
 
@@ -146,9 +154,10 @@ function renderOsCards(latest) {
     el.classList.remove('hidden');
     el.href = p.url;
     el.dataset.downloadOs = os;
+    el.classList.toggle('os-current', os === state.os);
     el.setAttribute('download', '');
     const ext = p.name.includes('.') ? '.' + p.name.split('.').pop() : '';
-    small.textContent = `${ext} · ${humanSize(p.sizeBytes)}`;
+    small.textContent = p.sizeBytes ? `${ext} · ${humanSize(p.sizeBytes)}` : ext;
   }
 }
 
@@ -250,26 +259,26 @@ function setupHeroDemo() {
     ['V', 'SatelliteControll', 'getCarrierRoamingNtnConnectType: config: null', 1083, 1220],
     ['I', 'Ads', 'SDK version: afma-sdk-a-v260480999.254715000.1', 8244, 8713],
     ['W', 'skia', 'AGTM parsing failed flags.readFromStream() at 159', 492, 574],
-    ['D', 'TestCrash', 'MainActivity onResume()', 3594, 3594],
+    ['D', 'BrewCheckout', 'MainActivity onResume()', 3594, 3594],
     ['I', 'HalDevMgr', 'bestIfaceCreationProposal is null', 651, 833],
     ['V', 'Choreographer', 'doFrame 16.6ms', 3594, 3594],
     ['D', 'OkHttp', '--> GET /v1/session (0-byte body)', 3594, 3612],
-    ['I', 'TestCrash', 'button clicked — dispatching', 3594, 3594],
+    ['I', 'BrewCheckout', 'button clicked — dispatching', 3594, 3594],
     ['W', 'ActivityThread', 'Skipped 34 frames! main thread busy', 3594, 3594],
   ];
   const CRASH = [
     ['D', 'AndroidRuntime', 'Shutting down VM', 3594, 3594],
     ['E', 'AndroidRuntime', 'FATAL EXCEPTION: main', 3594, 3594, true],
-    ['E', 'AndroidRuntime', 'Process: com.qwerfunch.testcrash, PID: 3594', 3594, 3594],
-    ['E', 'AndroidRuntime', 'java.lang.RuntimeException: Test crash', 3594, 3594],
-    ['E', 'AndroidRuntime', '  at com.qwerfunch.testcrash.MainActivity.onCreate(MainActivity.kt:23)', 3594, 3594],
+    ['E', 'AndroidRuntime', 'Process: com.example.brew, PID: 3594', 3594, 3594],
+    ['E', 'AndroidRuntime', 'java.lang.IllegalArgumentException: Coupon code is blank', 3594, 3594],
+    ['E', 'AndroidRuntime', '  at com.example.brew.CouponValidator.check(CouponValidator.kt:27)', 3594, 3594],
     ['E', 'AndroidRuntime', '  at android.view.View.performClick(View.java:8241)', 3594, 3594],
   ];
   const LV = { V: 'v', D: 'd', I: 'i', W: 'w', E: 'e' };
   // 태그별 고정 색 — 앱의 "태그 색상" 기능처럼 태그마다 다른 색이 붙는다
   const TAGC = {
     SatelliteControll: '--tg-6', TelephonyConfigUp: '--tg-4', adbd: '--tg-2',
-    'IpClient/wlan0': '--tg-2', Ads: '--tg-1', skia: '--tg-3', TestCrash: '--tg-1',
+    'IpClient/wlan0': '--tg-2', Ads: '--tg-1', skia: '--tg-3', BrewCheckout: '--tg-1',
     HalDevMgr: '--tg-2', Choreographer: '--tg-4', OkHttp: '--tg-5',
     ActivityThread: '--tg-3', AndroidRuntime: '--tg-5',
   };
@@ -448,40 +457,71 @@ function setupHeroDemo() {
 }
 
 // ------------------------------------------------------------ 데모 밴드 영상
-// 4MB 짜리를 첫 화면에서 받지 않도록 preload="none", 화면에 들어올 때만 재생한다.
-
 function setupBandVideo() {
   const v = $('bandVideo'), media = $('bandMedia');
   if (!v || !media) return;
-  new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) v.play().then(() => media.classList.add('playing')).catch(() => {});
-    else v.pause();
-  }), { threshold: 0.25 }).observe(media);
+  const chapters = document.querySelector('.chapters');
+  if (chapters) {
+    const buttons = [...chapters.querySelectorAll('[data-time]')];
+    let current;
+    const markChapter = () => {
+      const active = buttons.findLast(button => Number(button.dataset.time) <= v.currentTime);
+      if (active === current) return;
+      current?.removeAttribute('aria-current');
+      active?.setAttribute('aria-current', 'time');
+      current = active;
+    };
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        v.currentTime = Number(button.dataset.time);
+        v.play().catch(() => {});
+      });
+    }
+    v.addEventListener('timeupdate', markChapter);
+    v.addEventListener('seeked', markChapter);
+    markChapter();
+    chapters.hidden = false;
+  }
+  const start = media.querySelector('.start-film');
+  if (start) {
+    start.hidden = false;
+    start.addEventListener('click', () => v.play().catch(() => { start.hidden = true; }));
+  }
+  v.addEventListener('playing', () => {
+    media.classList.add('playing');
+    if (start) start.hidden = true;
+  });
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) v.pause();
+    else if (!reduceMotion) v.play().catch(() => {});
+  }, { threshold: 0.25 }).observe(media);
 }
 
-// -------------------------------------------------------------- 스티키 쇼케이스
-
+// Feature videos remain ordinary links without JavaScript.
 function setupShowcase() {
-  const items = [...document.querySelectorAll('.sc-item')];
-  const imgs = [...document.querySelectorAll('.sc-stage img')];
-  const stage = $('stage');
-  if (!items.length || !stage) return;
-  let cur = 0, timer = null;
-
-  const select = (i) => {
-    cur = i;
-    items.forEach((el, k) => el.classList.toggle('on', k === i));
-    imgs.forEach((el, k) => el.classList.toggle('on', k === i));
-    const p = $('scProg');
-    p.style.transition = 'none'; p.style.width = '0';
-    requestAnimationFrame(() => { p.style.transition = 'width 4s linear'; p.style.width = '100%'; });
-  };
-  const auto = () => { clearInterval(timer); timer = setInterval(() => select((cur + 1) % items.length), 4000); };
-
-  items.forEach((el) => el.addEventListener('click', () => { select(+el.dataset.i); auto(); }));
-  new IntersectionObserver((es) => {
-    if (es[0].isIntersecting && !reduceMotion) { select(cur); auto(); } else clearInterval(timer);
-  }, { threshold: 0.3 }).observe(stage);
+  const dialog = $('demoDialog');
+  const player = dialog.querySelector('video');
+  for (const clip of document.querySelectorAll('.clips .clip')) {
+    clip.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      $('bandVideo').pause();
+      $('demoName').textContent = clip.querySelector('strong').textContent;
+      player.src = clip.href;
+      dialog.showModal();
+      player.play().catch(() => {});
+    });
+  }
+  dialog.setAttribute('aria-labelledby', 'demoName');
+  dialog.querySelector('button').onclick = () => dialog.close();
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+  });
 }
 
 // ---------------------------------------------------------------- 잔여 UI 장치
@@ -510,15 +550,6 @@ function setupChrome() {
     });
   }
 
-  // 카드 광원 추적
-  document.querySelectorAll('.card').forEach((c) => {
-    c.addEventListener('pointermove', (e) => {
-      const r = c.getBoundingClientRect();
-      c.style.setProperty('--cx', (e.clientX - r.left) + 'px');
-      c.style.setProperty('--cy', (e.clientY - r.top) + 'px');
-    });
-  });
-
   // 마퀴 — 앱이 잡아내는 시그널 이름들(제품 UI 라 번역하지 않는다)
   const track = $('track');
   if (track) {
@@ -529,6 +560,7 @@ function setupChrome() {
   }
 
   // 스크롤 진입 리빌
+  if (reduceMotion) return;
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.14 });
@@ -541,6 +573,14 @@ function setupChrome() {
 
 // 스크린샷 라이트박스 — 릴리즈 노트 이미지는 비동기로 추가되므로 위임 클릭으로 처리.
 function setupLightbox() {
+  for (const trigger of document.querySelectorAll('.tool-choice')) {
+    const dialog = $(trigger.getAttribute('aria-controls'));
+    trigger.addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog || event.target.closest('button, .tool-example')) dialog.close();
+    });
+  }
+
   const overlay = document.createElement('div');
   overlay.className = 'lightbox hidden';
   overlay.innerHTML = '<img alt="">';

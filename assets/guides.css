@@ -112,3 +112,10 @@ figcaption a { white-space: nowrap; }
   .topbar { min-height: 3.75rem; }
   .article-footer { align-items: start; flex-direction: column; }
 }
+
+.instructions video { display: block; width: 100%; height: auto; border-radius: .6rem; }
+.instructions table { width: 100%; border-collapse: collapse; margin-bottom: 1.05rem; font-variant-numeric: tabular-nums; font-size: .95rem; }
+.instructions caption { text-align: start; font-weight: 650; margin-bottom: .45rem; }
+.instructions :is(th, td) { text-align: start; padding: .5rem .3rem; border-bottom: 1px solid var(--rule); }
+.instructions thead { color: var(--muted); }
+.instructions tbody td:nth-child(3) { color: var(--accent); font-weight: 650; }

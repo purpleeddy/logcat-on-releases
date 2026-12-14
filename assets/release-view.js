@@ -6,6 +6,7 @@ export function escapeHtml(s) {
 }
 
 export function humanSize(b) {
+  if (b == null) return '';
   if (b >= 1e9) return (b / 1e9).toFixed(2) + ' GB';
   if (b >= 1e6) return (b / 1e6).toFixed(1) + ' MB';
   if (b >= 1e3) return (b / 1e3).toFixed(0) + ' KB';
@@ -47,7 +48,7 @@ function renderAssetRow(a, platform, strings) {
     </a>`;
 }
 
-function renderAssets(release, { open, anchorId }, strings) {
+function renderAssets(release, anchorId, strings) {
   if (!release.assetCount) return '';
   const groups = ['macos', 'windows', 'linux', 'other']
     .filter((p) => release.assets[p].length)
@@ -55,7 +56,7 @@ function renderAssets(release, { open, anchorId }, strings) {
     .join('');
 
   return `<div class="rel-assets"${anchorId ? ` id="${anchorId}"` : ''}>
-      <details class="assets"${open ? ' open' : ''}>
+      <details class="assets">
         <summary><span class="rel-cv">${CARET}</span>${strings['assets.title']}<span class="assets-n">${release.assetCount}</span></summary>
         <div>${groups}</div>
       </details>
@@ -77,7 +78,7 @@ function renderLatest(release, strings, date) {
       </div>
       <div class="rel-body md">
         ${renderSections(release.sections)}
-        ${renderAssets(release, { open: true, anchorId: 'latest-assets' }, strings)}
+        ${renderAssets(release, 'latest-assets', strings)}
       </div>
     </div>`;
 }
@@ -91,7 +92,7 @@ function renderOlder(release, strings, date) {
       </summary>
       <div class="rel-body md">
         ${renderSections(release.sections)}
-        ${renderAssets(release, { open: false }, strings)}
+        ${renderAssets(release, null, strings)}
       </div>
     </details>`;
 }
@@ -102,6 +103,9 @@ export function renderReleaseList(releases, strings, locale) {
     year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Seoul',
   });
   const [latest, ...older] = releases;
-  return renderLatest(latest, strings, date) +
-    older.map(release => renderOlder(release, strings, date)).join('');
+  const archive = older.length ? `<details class="archive">
+    <summary>${strings['releases.older']}</summary>
+    ${older.map(release => renderOlder(release, strings, date)).join('')}
+  </details>` : '';
+  return renderLatest(latest, strings, date) + archive;
 }

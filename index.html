@@ -6,7 +6,7 @@
     <title>LogcatOn | Free Android Logcat Viewer</title>
     <meta name="description" content="Follow one Android app’s logs across restarts and jump straight to crashes and ANRs. Free desktop logcat viewer for macOS, Windows, and Linux.">
     <meta name="robots" content="max-image-preview:large">
-    <meta name="author" content="purpleeddy">
+    <meta name="author" content="PurpleEddy">
     <meta name="theme-color" content="#07080B">
     <meta name="google-site-verification" content="M3woYzIROSjI-a-LhkR99qHuXj2c0xG2J0uJ0sCGMqw">
 
@@ -36,14 +36,14 @@
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "LogcatOn",
-      "description": "Fast multi-platform Android logcat viewer. Auto package/PID filtering, 32 built-in signal highlights (crash, ANR, native fault, memory), regex search, bookmarks and crash report copy.",
+      "description": "Fast multi-platform Android logcat viewer. Auto package/PID filtering, 36 built-in signal highlights (crash, ANR, native fault, memory), regex search, bookmarks and crash report copy.",
       "url": "https://logcaton.com/",
       "image": "https://logcaton.com/assets/og.jpg",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Windows, Linux",
-      "inLanguage": ["en", "ko"],
+      "inLanguage": ["en", "ko", "ja", "zh-CN"],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "author": { "@type": "Person", "name": "purpleeddy", "url": "https://github.com/purpleeddy" },
+      "author": { "@type": "Person", "name": "PurpleEddy", "url": "https://github.com/purpleeddy" },
       "downloadUrl": "https://github.com/purpleeddy/logcat-on-releases/releases"
     }
     </script>
@@ -127,7 +127,7 @@
     <div class="demo" dir="ltr">
       <div class="demo-bar">
         <div class="tl"><i></i><i></i><i></i></div>
-        <span class="demo-title">emulator-5554 · com.qwerfunch.testcrash</span>
+        <span class="demo-title">emulator-5554 · com.example.brew</span>
         <span class="demo-stat"><b id="cnt">0</b> lines</span>
       </div>
       <div class="log-head">
@@ -150,9 +150,9 @@
           <span class="cnt" id="bellCnt">3</span>
         </div>
 
-        <!-- Signal issues 패널 — 실제 앱의 영어 UI를 재현 -->
+        <!-- Detected signals 패널 — 실제 앱의 영어 UI를 재현 -->
         <div class="sigpanel" id="sigPanel">
-          <div class="sp-h">Signal issues
+          <div class="sp-h">Detected signals
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </div>
           <div class="sp-r hot" id="spFatal">
@@ -195,7 +195,7 @@
           <i style="background:var(--app-warn)"></i> 2
         </span>
         <span class="fps">60 fps</span>
-        <span class="ver" id="demoVer">v1.4.0</span>
+        <span class="ver" id="demoVer">v1.6.0</span>
       </div>
     </div>
   </div>
@@ -204,241 +204,239 @@
 <div class="strip" dir="ltr"><div class="track" id="track"></div></div>
 
 <!-- ============ 실제 화면 녹화 데모 밴드 ============ -->
-<section class="band">
+<section class="band" id="demo">
   <div class="wrap band-head rv">
-    <div class="eyebrow mid">See it work</div>
-    <h2 data-i18n="band.heading">Real screen, no edits</h2>
-    <p class="sub" data-i18n="band.sub">A crash lands mid-flood, marks the minimap, and we jump right to it. Recorded in one take.</p>
+    <div class="eyebrow mid" dir="ltr">LogcatOn 1.6.0</div>
+    <h2 id="demoTitle" data-i18n="band.heading">From crash to cause</h2>
+    <p class="sub" data-i18n="band.sub">The app closes when you apply a coupon. Select the crash in Detected signals and use Crash Triage to see which value was missing.</p>
   </div>
 
   <div class="band-stage rv">
     <div class="band-win" dir="ltr">
-      <div class="win-bar">
-        <div class="tl"><i></i><i></i><i></i></div>
-        <span class="win-t">LogcatOn — emulator-5554 · com.qwerfunch.testcrash</span>
-        <span class="live"><u></u> REC</span>
-      </div>
       <div class="band-media" id="bandMedia">
         <img class="poster" src="/assets/features/signal.webp" data-site-image="signal" alt="LogcatOn — crash signals on the minimap">
-        <video id="bandVideo" src="/video/record-signal.mp4"
-               muted loop playsinline disablepictureinpicture preload="none"
-               width="1512" height="950"></video>
+        <button type="button" class="start-film" hidden data-i18n-title="band.play" aria-controls="bandVideo" aria-label="Watch demo">▶</button>
+        <video id="bandVideo" poster="/assets/features/signal.webp" aria-labelledby="demoTitle" src="/video/record-signal.mp4?v=160"
+               controls muted loop playsinline disablepictureinpicture preload="none"
+               width="1920" height="1200"></video>
       </div>
     </div>
   </div>
-  <!-- 요약 칩은 두지 않는다 — 영상 속 앱이 이미 상태바에 같은 숫자를 표시 중이라 중복이다 -->
+  <div class="chapters" role="group" aria-labelledby="chapterTitle" hidden>
+    <span id="chapterTitle" data-i18n="band.chapter.chapters" hidden>Video chapters</span>
+    <button type="button" data-time="0" aria-controls="bandVideo"><small dir="ltr">00:00</small><span data-i18n="band.chapter.app">Select an app</span></button>
+    <button type="button" data-time="7" aria-controls="bandVideo"><small dir="ltr">00:07</small><span data-i18n="band.chapter.crash">App crash</span></button>
+    <button type="button" data-time="11" aria-controls="bandVideo"><small dir="ltr">00:11</small><span data-i18n="band.chapter.signals">Detected signals</span></button>
+    <button type="button" data-time="16" aria-controls="bandVideo"><small dir="ltr">00:16</small><span data-i18n="band.chapter.triage">Crash Triage</span></button>
+    <button type="button" data-time="25" aria-controls="bandVideo"><small dir="ltr">00:25</small><span data-i18n="band.chapter.minimap">Minimap</span></button>
+    <button type="button" data-time="29" aria-controls="bandVideo"><small dir="ltr">00:29</small><span data-i18n="band.chapter.monitor">Performance monitor</span></button>
+  </div>
   <div class="band-cap">
-    <span data-i18n="band.caption">Screen recording · 23s · silent · unedited</span>
+    <span data-i18n="band.caption">Sample data · 35s · Silent</span>
   </div>
 </section>
 
-<!-- ============ 스티키 쇼케이스 ============ -->
-<section class="showcase">
+<!-- Feature videos -->
+<section class="showcase" id="features">
   <div class="wrap">
     <div class="rv">
-      <div class="eyebrow">Features</div>
-      <h2 data-i18n="features.heading">Built for the way<br>you actually debug</h2>
-      <p class="sub" data-i18n="features.sub">We didn't list features. We laid out the screen in the order you read logs.</p>
+      <div class="eyebrow" data-i18n="section.features">Features</div>
+      <h2 data-i18n="features.heading">Debugging workflows</h2>
     </div>
-    <div class="sc-grid">
-      <div class="sc-list" id="scList">
-        <div class="sc-item on" data-i="0">
-          <h3 data-i18n="features.app.title">Only the app you care about</h3>
-          <p data-i18n="features.app.desc">Pick an app and see just its logs, even across restarts. Drag in an APK, AAB or XAPK to install, then launch or force-stop from the same place.</p>
-        </div>
-        <div class="sc-item" data-i="1">
-          <h3 data-i18n="features.filter.title">Narrow down to the lines you want</h3>
-          <p data-i18n="features.filter.desc">Find, exclude, tag, PID and level filters, plus regex and AND/OR search. ⌘K → Jump to time lands on any timestamp.</p>
-        </div>
-        <div class="sc-item" data-i="2">
-          <h3 data-i18n="features.signal.title">Crashes catch your eye, instantly</h3>
-          <p data-i18n="features.signal.desc">Marked on the minimap, signal issues and timeline, one click away. Crash Triage points to the likely cause, the stack frame and what to check next.</p>
-        </div>
-        <div class="sc-item" data-i="3">
-          <h3 data-i18n="features.perf.title">Performance, live at a glance</h3>
-          <p data-i18n="features.perf.desc">Monitor CPU, memory, jank, battery and temperature alongside your logs.</p>
-        </div>
-        <div class="sc-item" data-i="4">
-          <h3 data-i18n="features.device.title">Your device, from your desk</h3>
-          <p data-i18n="features.device.desc">Take screenshots, type into the focused field (Korean, CJK and emoji included) and move clipboard text both ways.</p>
-        </div>
-      </div>
-      <div class="sc-stage" id="stage">
-        <img class="on" src="/assets/features/app-picker.webp" data-site-image="app" alt="LogcatOn — picking an app to filter logs down to it" loading="lazy" width="1600" height="1005" data-zoom>
-        <img src="/assets/features/search.webp" data-site-image="filter" alt="LogcatOn — filter panel with an OR search" loading="lazy" width="1600" height="1005" data-zoom>
-        <img src="/assets/features/triage.webp" data-site-image="triage" alt="LogcatOn — Crash Triage next to a highlighted FATAL EXCEPTION" loading="lazy" width="1600" height="1005" data-zoom>
-        <img src="/assets/features/monitor.webp" data-site-image="perf" alt="LogcatOn — real-time performance monitor" loading="lazy" width="1600" height="1005" data-zoom>
-        <img src="/assets/features/device.webp" data-site-image="device" alt="LogcatOn — Device Control panel" loading="lazy" width="1600" height="1005" data-zoom>
-        <div class="sc-prog" id="scProg"></div>
-      </div>
+    <div class="clips">
+      <a class="clip app" href="/video/app.mp4?v=160" aria-haspopup="dialog">
+        <span class="cover">
+          <img src="/assets/features/app-picker.webp" data-site-image="app" alt="Keep the app filter across restarts" loading="lazy" width="1600" height="1000">
+          <b dir="ltr"><span aria-hidden="true">▶</span> 0:10</b>
+        </span>
+        <strong data-i18n="features.app.title">Keep the app filter across restarts</strong>
+        <span class="caption" data-i18n="features.app.desc">Select a package to keep its logs in view across restarts. Drag in an APK, AAB, or XAPK to install it.</span>
+      </a>
+      <a class="clip search" href="/video/search.mp4?v=160" aria-haspopup="dialog">
+        <span class="cover">
+          <img src="/assets/features/search.webp" data-site-image="filter" alt="Search and filter logs" loading="lazy" width="1600" height="1000">
+          <b dir="ltr"><span aria-hidden="true">▶</span> 0:11</b>
+        </span>
+        <strong data-i18n="features.filter.title">Search and filter logs</strong>
+        <span class="caption" data-i18n="features.filter.desc">Filter by tag, PID, or log level. Search with AND, OR, or a regular expression. To find a timestamp, choose Go to time in the command palette.</span>
+      </a>
+      <a class="clip monitor" href="/video/monitor.mp4?v=160" aria-haspopup="dialog">
+        <span class="cover">
+          <img src="/assets/features/monitor.webp" data-site-image="perf" alt="Monitor performance in real time" loading="lazy" width="1600" height="1000">
+          <b dir="ltr"><span aria-hidden="true">▶</span> 0:10</b>
+        </span>
+        <strong data-i18n="features.perf.title">Monitor performance in real time</strong>
+        <span class="caption" data-i18n="features.perf.desc">Track CPU and memory use, jank, battery level, and temperature alongside your logs.</span>
+      </a>
+      <a class="clip device" href="/video/device.mp4?v=160" aria-haspopup="dialog">
+        <span class="cover">
+          <img src="/assets/features/device-capture.webp" data-site-image="device" alt="Control your device from the desktop" loading="lazy" width="1600" height="1000">
+          <b dir="ltr"><span aria-hidden="true">▶</span> 0:11</b>
+        </span>
+        <strong data-i18n="features.device.title">Control your device from the desktop</strong>
+        <span class="caption" data-i18n="features.device.desc">Use Device control to capture the screen, type into the active field, and copy text between your computer and device.</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ============ 벤토 ============ -->
-<section class="bento">
+<dialog id="demoDialog">
+  <button type="button" data-i18n-title="band.close" autofocus>×</button>
+  <video controls muted playsinline aria-labelledby="demoName"></video>
+  <small><bdi>LogcatOn 1.6.0</bdi> · <span id="demoName"></span></small>
+</dialog>
+
+<!-- ============ 도구별 상세 보기 ============ -->
+<section class="bento" id="details">
   <div class="wrap">
     <div class="rv">
-      <div class="eyebrow">Details</div>
-      <h2 data-i18n="details.heading">The small things, handled</h2>
+      <div class="eyebrow" data-i18n="section.details">Tools</div>
+      <h2 data-i18n="details.heading">Debugging tools</h2>
     </div>
-    <div class="bg">
-      <!-- ① 더블클릭 상세보기 -->
-      <div class="card c3 rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polyline points="9 4 4 4 4 9"/><polyline points="15 20 20 20 20 15"/><path d="M20 9V4h-5M4 15v5h5"/></svg></div>
-        <h3 data-i18n="details.inspect.title">Double-click a line and it all unfolds</h3>
-        <p data-i18n="details.inspect.desc">JSON buried in a log line folds and unfolds. Switch between Pretty and Raw, then copy it as is.</p>
-        <div class="dv">
-          <div class="dv-h">
-            22:55:56 <span class="lvc">D</span> <span class="tgn">TestCrash</span>
-            <span class="seg"><b class="on">Pretty JSON</b><b>Raw</b></span>
+    <p class="hint" data-i18n="details.hint">Select a tool to see a larger example.</p>
+    <div class="toolbox">
+      <section class="tool-set">
+        <h3 class="tool-group" data-i18n="details.read">Read logs</h3>
+        <button type="button" class="tool-choice" aria-haspopup="dialog" aria-controls="tool-inspect">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polyline points="9 4 4 4 4 9"/><polyline points="15 20 20 20 20 15"/><path d="M20 9V4h-5M4 15v5h5"/></svg>
+            <span data-i18n="details.inspect.title">JSON viewer</span>
+            <span class="tool-description" data-i18n="details.inspect.desc">Double-click a log line containing JSON. Switch between Pretty JSON and Raw to inspect and copy the message.</span>
+          </button>
+        <dialog class="tool-preview" id="tool-inspect" aria-labelledby="tool-inspect-title">
+          <header>
+            <h3 id="tool-inspect-title" data-i18n="details.inspect.title">JSON viewer</h3>
+            <button type="button" data-i18n-title="band.close" autofocus>×</button>
+          </header>
+          <div class="tool-example">
+            <img src="/assets/features/json.webp" width="920" height="680" alt="Payment · JSON" loading="lazy">
           </div>
-<div class="dv-b"><span class="p">▾ {</span>
-  <span class="k">"event"</span><span class="p">:</span> <span class="s">"test_json_log"</span><span class="p">,</span>
-  <span class="k">"timestamp"</span><span class="p">:</span> <span class="nm">1784987756546</span><span class="p">,</span>
-  <span class="p">▾</span> <span class="k">"user"</span><span class="p">: {</span>
-      <span class="k">"id"</span><span class="p">:</span> <span class="nm">42</span><span class="p">,</span>
-      <span class="k">"name"</span><span class="p">:</span> <span class="s">"purpleeddy"</span>
-  <span class="p">  }</span>
-<span class="p">}</span></div>
-        </div>
-      </div>
-
-      <!-- ② Retrace -->
-      <div class="card c3 rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg></div>
-        <h3 data-i18n="details.retrace.title">Obfuscated stacks, back in plain names</h3>
-        <p data-i18n="details.retrace.desc">Point Retrace at your mapping file and unreadable stack traces come back with their original names.</p>
-        <div class="rt">
-          <div class="before">at a.b.c(Unknown Source:3)</div>
-          <div class="arrow">↓</div>
-          <div class="after">at com.qwerfunch.MainActivity.onCreate(MainActivity.kt:23)</div>
-        </div>
-      </div>
-
-      <!-- ③ 크래시 리포트 복사 -->
-      <div class="card c2 rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div>
-        <h3 data-i18n="details.report.title">Copy a crash report in one go</h3>
-        <p data-i18n="details.report.desc">The crash region is detected for you. One right-click copies it with device and OS info attached.</p>
-        <div class="ccx">
-          <div class="ccx-menu">
-            <div>Bookmark here</div>
-            <div>Copy line</div>
-            <div class="on">Copy crash report</div>
+        </dialog>
+        <button type="button" class="tool-choice" aria-haspopup="dialog" aria-controls="tool-tagcolor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.6 13.4L12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>
+            <span data-i18n="details.tagcolor.title">Tag colors</span>
+            <span class="tool-description" data-i18n="details.tagcolor.desc">Assign a color to each tag so you can spot it as logs scroll by.</span>
+          </button>
+        <dialog class="tool-preview" id="tool-tagcolor" aria-labelledby="tool-tagcolor-title">
+          <header>
+            <h3 id="tool-tagcolor-title" data-i18n="details.tagcolor.title">Tag colors</h3>
+            <button type="button" data-i18n-title="band.close" autofocus>×</button>
+          </header>
+          <picture class="tool-example" data-guide="tagcolor">
+            <source media="(max-width: 680px)" srcset="/assets/details/tagcolor-en-small.webp">
+            <img src="/assets/details/tagcolor-en.webp" alt="Assign a color to each tag so you can spot it as logs scroll by." width="1880" height="1396" loading="lazy">
+          </picture>
+        </dialog>
+        <button type="button" class="tool-choice" aria-haspopup="dialog" aria-controls="tool-columns">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>
+            <span data-i18n="details.columns.title">Log columns</span>
+            <span class="tool-description" data-i18n="details.columns.desc">Right-click a column header to hide columns or show only the message.</span>
+          </button>
+        <dialog class="tool-preview" id="tool-columns" aria-labelledby="tool-columns-title">
+          <header>
+            <h3 id="tool-columns-title" data-i18n="details.columns.title">Log columns</h3>
+            <button type="button" data-i18n-title="band.close" autofocus>×</button>
+          </header>
+          <picture class="tool-example" data-guide="columns">
+            <source media="(max-width: 680px)" srcset="/assets/details/columns-en-small.webp">
+            <img src="/assets/details/columns-en.webp" alt="Right-click a column header to hide columns or show only the message." width="1880" height="1274" loading="lazy">
+          </picture>
+        </dialog>
+      </section>
+      <section class="tool-set">
+        <h3 class="tool-group" data-i18n="details.investigate">Investigate</h3>
+        <button type="button" class="tool-choice" aria-haspopup="dialog" aria-controls="tool-signals">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+            <span data-i18n="details.signals.title">36 built-in signals</span>
+            <span class="tool-description" data-i18n="details.signals.desc">Built-in rules detect crashes, ANRs, native faults, and memory problems. You can add custom rules.</span>
+          </button>
+        <dialog class="tool-preview" id="tool-signals" aria-labelledby="tool-signals-title">
+          <header>
+            <h3 id="tool-signals-title" data-i18n="details.signals.title">36 built-in signals</h3>
+            <button type="button" data-i18n-title="band.close" autofocus>×</button>
+          </header>
+          <div class="tool-example">
+            <img src="/assets/readme/crash-triage-v1.6.0.webp" data-site-image="triage" width="1410" height="1060" alt="FATAL EXCEPTION · Crash Triage" loading="lazy">
           </div>
-          <div class="ccx-rep">
-            <b>LogcatOn Crash Report</b>
-            Device: <i>Emulator 5554</i><br>
-            Android: <i>17 (SDK 37)</i>
-            <s>E AndroidRuntime: FATAL EXCEPTION: main …</s>
-          </div>
-        </div>
-      </div>
-
-      <!-- ④ 북마크 -->
-      <div class="card c2 rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
-        <h3 data-i18n="details.bookmark.title">Bookmarks, sorted by color</h3>
-        <p data-i18n="details.bookmark.desc">Mark the lines that matter, group them by color, and come back anytime.</p>
-        <div class="bmk">
-          <div class="bmk-row">
-            <div class="bmk-t">
-              <span class="box"></span><span class="dot" style="background:var(--app-crash)"></span>
-              07-25 21:52:13.170 <span class="lvc">D</span><span class="rm">Remove</span>
-            </div>
-            <div class="bmk-s"><span>Untitled</span>
-              <i style="background:#7E8494"></i><i style="background:#EA9A27"></i>
-              <i style="background:#7A4DEF"></i><i style="background:#40AE79"></i>
-              <i class="sel" style="background:#7494F2"></i>
-            </div>
-          </div>
-          <div class="bmk-row">
-            <div class="bmk-t">
-              <span class="box"></span><span class="dot" style="background:#7A4DEF"></span>
-              07-25 21:52:13.198 <span class="lvc">D</span><span class="rm">Remove</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ⑤ 태그 색상 -->
-      <div class="card c2 rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.6 13.4L12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></div>
-        <h3 data-i18n="details.tagcolor.title">A different color per tag</h3>
-        <p data-i18n="details.tagcolor.desc">Give the tags you watch their own colors and your eye finds them mid-scroll.</p>
-        <div class="tagrow">
-          <b style="color:var(--tg-1)">Pay</b><b style="color:var(--tg-2)">BugleDataModel</b>
-          <b style="color:var(--tg-3)">BugleRestore</b><b style="color:var(--tg-4)">Choreographer</b>
-          <b style="color:var(--tg-5)">OkHttp</b><b style="color:var(--tg-6)">SatelliteControll</b>
-        </div>
-      </div>
-
-      <!-- ⑥ 32종 시그널 — 그룹 이름/항목은 앱 표기 그대로(영문 고정) -->
-      <div class="card c6 rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
-        <h3 data-i18n="details.signals.title">32 signals, built in from the start</h3>
-        <p data-i18n="details.signals.desc">Crashes, ANRs, native faults and memory are caught by rule. You can add your own rules too.</p>
-        <div class="siggrid">
-          <div class="sgroup">
-            <h4><u style="background:var(--app-crash)"></u>Crash<s>4</s></h4>
-            <li>FATAL EXCEPTION</li><li>SecurityException</li>
-            <li>SQLiteException</li><li>SSLHandshakeException</li>
-          </div>
-          <div class="sgroup">
-            <h4><u style="background:var(--app-orange)"></u>ANR<s>3</s></h4>
-            <li>ANR in {package}</li><li>Input dispatching timed out</li>
-            <li>Skipped frames (Choreographer)</li>
-          </div>
-          <div class="sgroup">
-            <h4><u style="background:var(--lv-f)"></u>Native crash<s>6</s></h4>
-            <li>Fatal signal</li><li>SIGABRT</li><li>SIGBUS</li><li>SIGILL</li>
-          </div>
-          <div class="sgroup">
-            <h4><u style="background:var(--lv-d)"></u>Lifecycle<s>5</s></h4>
-            <li>Activity START</li><li>Displayed (first frame)</li>
-            <li>Process … has died</li><li>Force stopping</li>
-          </div>
-        </div>
-      </div>
-
-      <!-- ⑦ Agent Port — MCP 클라이언트가 실시간 로그를 읽고 해당 줄로 이동 -->
-      <div class="card c2 rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5M9 8V2M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></svg></div>
-        <h3 data-i18n="details.agent.title">Your AI assistant reads along</h3>
-        <p data-i18n="details.agent.desc">Agent Port connects local MCP clients to your live logs, crashes and metrics, and the assistant can take you straight to the line.</p>
-        <div class="ap">
-          <div class="ap-q">Why did checkout crash?</div>
-          <div class="ap-a"><b>NullPointerException</b> in CouponValidator.validate<span class="ap-go">→ line 2898</span></div>
-        </div>
-      </div>
-
-      <!-- ⑧ Session Capsules — 조사 하나를 .logcaton 파일 하나로 -->
-      <div class="card c2 rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
-        <h3 data-i18n="details.capsule.title">One file per investigation</h3>
-        <p data-i18n="details.capsule.desc">Session Capsules pack logs, bookmarks, filters, signals, device details and an optional mapping file into one .logcaton file.</p>
-        <div class="cap">
-          <div class="cap-f">checkout-crash.logcaton</div>
-          <div class="chips"><span class="chip">logs</span><span class="chip">bookmarks</span><span class="chip">filters</span><span class="chip">signals</span><span class="chip">device</span><span class="chip">mapping.txt</span></div>
-        </div>
-      </div>
-
-      <!-- ⑨ 컬럼 — 헤더 우클릭 메뉴 (앱 표기 그대로, 영문 고정) -->
-      <div class="card c2 rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></div>
-        <h3 data-i18n="details.columns.title">Columns, your way</h3>
-        <p data-i18n="details.columns.desc">Log files saved in any -v format open with year, zone and UID intact. Right-click a header to hide columns or go compact.</p>
-        <div class="ccx-menu colm">
-          <div class="on">Hide “UID” column</div>
-          <div class="sep"><i>✓</i>Date</div>
-          <div><i>✓</i>Zone</div>
-          <div><i>✓</i>UID</div>
-          <div class="sep">Show message only</div>
-          <div class="off">Show hidden columns</div>
-          <div class="sep"><i></i>Compact mode</div>
-        </div>
-      </div>
+        </dialog>
+        <button type="button" class="tool-choice" aria-haspopup="dialog" aria-controls="tool-retrace">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
+            <span data-i18n="details.retrace.title">Stack trace retracing</span>
+            <span class="tool-description" data-i18n="details.retrace.desc">Load your mapping file in Retrace to restore class and method names in an obfuscated stack trace.</span>
+          </button>
+        <dialog class="tool-preview" id="tool-retrace" aria-labelledby="tool-retrace-title">
+          <header>
+            <h3 id="tool-retrace-title" data-i18n="details.retrace.title">Stack trace retracing</h3>
+            <button type="button" data-i18n-title="band.close" autofocus>×</button>
+          </header>
+          <picture class="tool-example" data-guide="retrace">
+            <source media="(max-width: 680px)" srcset="/assets/details/retrace-en-small.webp">
+            <img src="/assets/details/retrace-en.webp" alt="Load your mapping file in Retrace to restore class and method names in an obfuscated stack trace." width="1880" height="1064" loading="lazy">
+          </picture>
+        </dialog>
+        <button type="button" class="tool-choice" aria-haspopup="dialog" aria-controls="tool-bookmark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span data-i18n="details.bookmark.title">Color-coded bookmarks</span>
+            <span class="tool-description" data-i18n="details.bookmark.desc">Mark the lines that matter, group them by color, and come back anytime.</span>
+          </button>
+        <dialog class="tool-preview" id="tool-bookmark" aria-labelledby="tool-bookmark-title">
+          <header>
+            <h3 id="tool-bookmark-title" data-i18n="details.bookmark.title">Color-coded bookmarks</h3>
+            <button type="button" data-i18n-title="band.close" autofocus>×</button>
+          </header>
+          <picture class="tool-example" data-guide="bookmark">
+            <source media="(max-width: 680px)" srcset="/assets/details/bookmark-en-small.webp">
+            <img src="/assets/details/bookmark-en.webp" alt="Mark the lines that matter, group them by color, and come back anytime." width="1880" height="1194" loading="lazy">
+          </picture>
+        </dialog>
+      </section>
+      <section class="tool-set">
+        <h3 class="tool-group" data-i18n="details.share">Share findings</h3>
+        <button type="button" class="tool-choice" aria-haspopup="dialog" aria-controls="tool-report">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="details.report.title">Crash reports</span>
+            <span class="tool-description" data-i18n="details.report.desc">Right-click the crash line and choose Copy crash report to copy the exception and stack trace together.</span>
+          </button>
+        <dialog class="tool-preview" id="tool-report" aria-labelledby="tool-report-title">
+          <header>
+            <h3 id="tool-report-title" data-i18n="details.report.title">Crash reports</h3>
+            <button type="button" data-i18n-title="band.close" autofocus>×</button>
+          </header>
+          <picture class="tool-example" data-guide="report">
+            <source media="(max-width: 680px)" srcset="/assets/details/report-en-small.webp" width="840" height="1524">
+            <img src="/assets/details/report-en.webp" alt="Right-click the crash line and choose Copy crash report to copy the exception and stack trace together." width="1880" height="1138" loading="lazy">
+          </picture>
+        </dialog>
+        <button type="button" class="tool-choice" aria-haspopup="dialog" aria-controls="tool-capsule">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+            <span data-i18n="details.capsule.title">Session Capsule</span>
+            <span class="tool-description" data-i18n="details.capsule.desc">Session Capsules pack logs, bookmarks, filters, signals, device details and an optional mapping file into one .logcaton file.</span>
+          </button>
+        <dialog class="tool-preview" id="tool-capsule" aria-labelledby="tool-capsule-title">
+          <header>
+            <h3 id="tool-capsule-title" data-i18n="details.capsule.title">Session Capsule</h3>
+            <button type="button" data-i18n-title="band.close" autofocus>×</button>
+          </header>
+          <picture class="tool-example" data-guide="capsule">
+            <source media="(max-width: 680px)" srcset="/assets/details/capsule-en-small.webp">
+            <img src="/assets/details/capsule-en.webp" alt="Session Capsules pack logs, bookmarks, filters, signals, device details and an optional mapping file into one .logcaton file." width="1880" height="1180" loading="lazy">
+          </picture>
+        </dialog>
+        <button type="button" class="tool-choice" aria-haspopup="dialog" aria-controls="tool-agent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5M9 8V2M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></svg>
+            <span data-i18n="details.agent.title">Agent Port (MCP)</span>
+            <span class="tool-description" data-i18n="details.agent.desc">Connect an MCP client to give your AI assistant access to live logs and metrics. It can take you to the relevant line.</span>
+          </button>
+        <dialog class="tool-preview" id="tool-agent" aria-labelledby="tool-agent-title">
+          <header>
+            <h3 id="tool-agent-title" data-i18n="details.agent.title">Agent Port (MCP)</h3>
+            <button type="button" data-i18n-title="band.close" autofocus>×</button>
+          </header>
+          <picture class="tool-example" data-guide="agent">
+            <source media="(max-width: 680px)" srcset="/assets/details/agent-en-small.webp">
+            <img src="/assets/details/agent-en.webp" alt="Connect an MCP client to give your AI assistant access to live logs and metrics. It can take you to the relevant line." width="1880" height="1306" loading="lazy">
+          </picture>
+        </dialog>
+      </section>
     </div>
   </div>
 </section>
@@ -469,9 +467,10 @@
 <section class="dl" id="download">
   <div class="wrap">
     <div class="dl-box rv">
-      <div class="eyebrow mid">Download</div>
-      <h2 data-i18n="intro.free">It's free.<br>Grab it and enjoy!</h2>
+      <div class="eyebrow mid" data-i18n="section.download">Download</div>
+      <h2 data-i18n="intro.free">Download LogcatOn</h2>
       <!-- app.js 가 릴리즈 데이터로 href·파일명·용량을 채우고, 없는 OS 는 숨긴다 -->
+      <p class="hint"><bdi id="downloadVersion"></bdi> <span data-i18n="download.note">Free · No account required</span></p>
       <div class="os-row" id="osRow">
         <a class="os hidden" id="osMacos" href="#latest-assets">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.6.9s-1.9-.9-3.1-.8c-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.1 1.2 9.5.8 1.1 1.7 2.4 3 2.4 1.2 0 1.6-.8 3.1-.8s1.9.8 3.1.7c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.6-1-2.6-3.8zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.5z"/></svg>
@@ -497,8 +496,8 @@
 <footer>
   <div class="wrap f-in">
     <div class="f-l">
-      <img src="https://github.com/purpleeddy.png?size=96" alt="purpleeddy" loading="lazy">
-      <div><b>purpleeddy</b><span data-i18n="footer.role">Maker of LogcatOn</span></div>
+      <img src="https://github.com/purpleeddy.png?size=96" alt="PurpleEddy" loading="lazy">
+      <div><b>PurpleEddy</b><span data-i18n="footer.role">Maker of LogcatOn</span></div>
     </div>
     <div class="f-r">
       <a href="https://github.com/purpleeddy" target="_blank" rel="noopener">GitHub</a>
@@ -508,7 +507,7 @@
     </div>
   </div>
   <div class="wrap copy">
-    © 2026 purpleeddy ·
+    © 2026 PurpleEddy ·
     <a href="https://github.com/purpleeddy/logcat-on-releases/releases" target="_blank" rel="noopener">GitHub Releases</a> ·
     Built with <a href="https://github.com/qwerfunch/cladding" target="_blank" rel="noopener">cladding</a>
   </div>

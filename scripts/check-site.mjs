@@ -62,11 +62,47 @@ for (const page of published) {
   const strings = await loadStrings(page.id);
   assert.deepEqual(Object.keys(strings).sort(), Object.keys(sourceEnglish).sort(), tag + ' complete dictionary');
   for (const [name, str] of Object.entries(strings)) {
+    assert.ok(str.trim(), tag + ' empty translation ' + name);
+    assert.doesNotMatch(str, /Signal issues|Jump to time|시그널 이슈|シグナルイシュー/i, tag + ' obsolete menu label in ' + name);
     assert.deepEqual(str.match(/\{\w+\}/g)?.sort() ?? [], sourceEnglish[name].match(/\{\w+\}/g)?.sort() ?? [], tag + ' ' + name);
   }
   assert.equal(doc.title, strings['meta.title'], tag + ' localized HTML title');
   assert.equal(doc.querySelector('meta[property="og:description"]').getAttribute('content'), strings['meta.description']);
   assert.equal(doc.querySelector('.lede').textContent, strings['hero.lede'], tag + ' localized first paragraph');
+  const chapters = [...doc.querySelectorAll('.chapters button')];
+  assert.deepEqual(chapters.map(el => el.getAttribute('data-time')), ['0', '7', '11', '16', '25', '29'], tag + ' chapter order');
+  for (const button of chapters) {
+    const label = button.querySelector('[data-i18n]');
+    assert.equal(label.textContent, strings[label.getAttribute('data-i18n')], tag + ' chapter label');
+  }
+  assert.equal(doc.querySelector('.f-l b').textContent, 'PurpleEddy', tag + ' author display name');
+  const demos = [doc.getElementById('bandVideo').getAttribute('src'),
+    ...[...doc.querySelectorAll('.clips a.clip')].map(link => link.getAttribute('href'))];
+  assert.deepEqual(demos.map(url => new URL(url, base).pathname),
+    ['record-signal', 'app', 'search', 'monitor', 'device'].map(id => '/video/' + id + '.mp4'), tag + ' demo videos');
+  assert.equal(doc.getElementById('downloadVersion').textContent.trim(), data.releases.length ? data.releases[0].tag + ' ·' : '', tag + ' download version');
+  const groups = doc.querySelectorAll('.tool-set');
+  assert.equal(groups.length, 3, tag + ' tool groups');
+  for (const group of groups) {
+    const tools = group.querySelectorAll('button.tool-choice[aria-haspopup="dialog"]');
+    assert.equal(tools.length, 3);
+    for (const tool of tools) {
+      const dialog = doc.getElementById(tool.getAttribute('aria-controls'));
+      assert.ok(dialog.matches('dialog.tool-preview'));
+      assert.equal(dialog.querySelector('h3').textContent, tool.querySelector('span').textContent);
+      assert.ok(dialog.querySelector('button').getAttribute('aria-label'));
+      const image = dialog.querySelector('.tool-example img');
+      assert.ok(image.getAttribute('alt'));
+      const mobile = dialog.querySelector('source');
+      if (mobile) {
+        const path = image.getAttribute('src').replace(/\.webp$/, '-small.webp');
+        assert.equal(mobile.getAttribute('srcset'), path);
+        assert.ok(path.endsWith(page.id === 'ko' ? '-ko-small.webp' : '-en-small.webp'));
+        files.add(path);
+      }
+      assert.ok(tool.querySelector('.tool-description')?.textContent.trim());
+    }
+  }
   const images = [...doc.querySelectorAll('img[data-site-image]')].map(image => image.getAttribute('alt'));
   assert.equal(new Set(images).size, 6, tag + ' distinct screenshot descriptions');
   assert.ok(images.every(alt => alt && alt !== 'undefined'));

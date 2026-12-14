@@ -20,7 +20,7 @@ const [styleVersion, scriptVersion] = await Promise.all(['assets/app.css', 'asse
 const homeAlternates = locales.map(({ tag, path }) => ({ lang: tag, path }));
 homeAlternates.push({ lang: 'x-default', path: '/' });
 const pages = [...locales.map(({ tag, path }) => ({ lang: tag, path, alternates: homeAlternates })), ...guidePages];
-const publicFiles = ['.nojekyll', 'robots.txt', 'google86229c58688d70fc.html', 'bd7f09c5510dff62fcf2a0addf3aa865.txt', 'video/record-signal.mp4'];
+const publicFiles = ['.nojekyll', 'robots.txt', 'google86229c58688d70fc.html', 'bd7f09c5510dff62fcf2a0addf3aa865.txt', ...['record-signal', 'app', 'search', 'monitor', 'device'].map(name => `video/${name}.mp4`)];
 
 await mkdir(join(dist, 'video'), { recursive: true });
 await Promise.all([
@@ -94,6 +94,15 @@ function writeContent(doc, locale, strings) {
   for (const el of doc.querySelectorAll('[data-site-image]')) {
     el.setAttribute('alt', imageAlts[locale.id][el.dataset.siteImage]);
   }
+  for (const picture of doc.querySelectorAll('picture[data-guide]')) {
+    const key = picture.dataset.guide;
+    const language = locale.id === 'ko' ? 'ko' : 'en';
+    const path = `/assets/details/${key}-${language}`;
+    picture.querySelector('source').setAttribute('srcset', path + '-small.webp');
+    const image = picture.querySelector('img');
+    image.setAttribute('src', path + '.webp');
+    image.setAttribute('alt', strings[`details.${key}.desc`]);
+  }
   byId('langToggleLabel').textContent = locale.name;
   byId('langMenu').innerHTML = locales.map(item => {
     const current = item === locale;
@@ -107,6 +116,7 @@ function writeContent(doc, locale, strings) {
 
   byId('heroBadge').textContent = latest ? strings['hero.badge'].replace('{tag}', latest.tag) : 'macOS · Windows · Linux';
   if (latest) {
+    byId('downloadVersion').textContent = latest.tag + ' ·';
     byId('releases').innerHTML = renderReleaseList(releases, strings, locale.tag);
     byId('downloadArea').classList.remove('hidden');
     byId('downloadArea').classList.add('flex');
@@ -121,7 +131,7 @@ function writeContent(doc, locale, strings) {
       node.setAttribute('href', asset.url);
       node.setAttribute('download', '');
       node.setAttribute('data-download-os', os);
-      node.querySelector('small').textContent = '.' + asset.name.split('.').pop() + ' · ' + humanSize(asset.sizeBytes);
+      node.querySelector('small').textContent = '.' + asset.name.split('.').pop() + (asset.sizeBytes ? ' · ' + humanSize(asset.sizeBytes) : '');
     }
   } else {
     byId('emptyState').classList.remove('hidden');

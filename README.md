@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://logcaton.com/"><img alt="Release" src="https://img.shields.io/github/v/release/purpleeddy/logcat-on-releases?display_name=tag&sort=semver"></a>
+  <a href="https://github.com/purpleeddy/logcat-on-releases/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/purpleeddy/logcat-on-releases?display_name=tag&sort=semver"></a>
   <a href="https://github.com/purpleeddy/logcat-on-releases/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/purpleeddy/logcat-on-releases/total"></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Free%20(Proprietary%20EULA)-blue"></a>
@@ -25,54 +25,66 @@
   <a href="https://github.com/purpleeddy/logcat-on-releases/issues/new/choose">Report an issue</a>
 </p>
 
-![LogcatOn: logcat filtered to one app. A crash lands, the gutter, minimap and issues tray light up, one click jumps to the line and Crash Triage opens](assets/readme/signal.gif)
+[![Jump to the checkout crash from Detected signals, inspect the coupon error in Crash Triage, then revisit the same line from the minimap and performance monitor](assets/readme/crash-demo-v1.6.0.gif)](https://logcaton.com/#demo)
 
-| 🎯 Only your app | 🚨 See the crash first | 🧰 Everything at hand |
-|---|---|---|
-| Everything else drops out, even when the app restarts. | Crashes and ANRs light up as they happen. One click jumps to the line. | Search, bookmarks, device tools and a performance monitor. No Android SDK needed. |
+[**LogcatOn v1.6.0**](https://github.com/purpleeddy/logcat-on-releases/releases/tag/v1.6.0) · [Watch the 35-second demo](https://logcaton.com/#demo) · Sample data
 
-## Highlights
+## What’s new in 1.6.0
 
-### Crashes find you
+- **Detected signals** lists the newest events first. Open a crash to see the likely cause, evidence, and code to check.
+- **Performance Monitor** puts each metric on its own row. Compare app memory, frozen frames, and slow garbage collections with the log.
+- After a **reconnect**, LogcatOn fills short gaps automatically. The minimap marks longer gaps and separates logs recorded before you connected.
 
-32+ built-in signals mark crashes, ANRs and native faults across the gutter, minimap and issues tray. **Crash Triage** shows the likely cause, the stack frame and what to check next.
+## Find the crash in logcat
 
-![Crash Triage in the issues tray next to a highlighted FATAL EXCEPTION](assets/readme/signals.webp)
+36 built-in signals mark crashes, ANRs and native faults in the gutter, on the minimap, and in **Detected signals**. **Crash Triage** shows the likely cause, the stack frame and what to check next.
+
+![Crash Triage in Detected signals next to a highlighted FATAL EXCEPTION](assets/readme/crash-triage-v1.6.0.webp)
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<h3>Search that speaks logcat</h3>
-<p>Filter by message, tag, PID or TID and combine terms with <code>AND</code>, <code>OR</code> and <code>-exclude</code>, or use regex presets built for logcat. <code>⌘K</code> → <em>Jump to time</em> goes straight to a timestamp.</p>
+<a href="https://logcaton.com/#features"><img src="assets/features/search.webp" alt="Filtering payment logs with declined OR timeout" width="100%"></a>
+<h3>Filter and search logs</h3>
+<p>Filter by message, tag, PID or TID and combine terms with <code>AND</code>, <code>OR</code> and <code>-exclude</code>, or use regex presets built for logcat. In the command palette, choose <em>Go to time</em> to jump to a timestamp.</p>
 </td>
 <td width="50%" valign="top">
-<h3>Read every line properly</h3>
-<p>Double-click any line to see JSON, stack traces, XML or URLs formatted. Bookmarks with color tags and notes keep the important lines one key away.</p>
+<a href="assets/features/detail.webp"><img src="assets/features/detail.webp" alt="Inspecting a payment response as formatted JSON" width="100%"></a>
+<h3>Inspect a log line</h3>
+<p>Double-click any line to see JSON, stack traces, XML or URLs formatted. Add notes and color-coded bookmarks to return to important lines.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h3>Your device, from your desk</h3>
-<p>Drag and drop an APK, AAB or XAPK to install it, take screenshots, type into the device and move clipboard text both ways. A live CPU, memory and jank monitor runs on the same timeline as the signals.</p>
+<a href="assets/features/device-capture.webp"><img src="assets/features/device-capture.webp" alt="Previewing a screenshot of the Brew checkout screen" width="100%"></a>
+<h3>Control a connected device</h3>
+<p>Drag and drop an APK, AAB or XAPK to install it, take screenshots, type into the device and move clipboard text both ways.</p>
 </td>
 <td width="50%" valign="top">
-<h3>Share and hand off</h3>
-<p><strong>Session Capsules</strong> pack logs, bookmarks, filters, signals and <code>mapping.txt</code> into one <code>.logcaton</code> file. <strong>Agent Port</strong> serves the live log to AI coding assistants over MCP.</p>
+<a href="assets/features/monitor.webp"><img src="assets/features/monitor.webp" alt="CPU, memory and jank alongside a crash marker" width="100%"></a>
+<h3>Compare performance with the log</h3>
+<p>Click a crash marker in the performance monitor to return to the same line in logcat.</p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<h3>Share a debugging session</h3>
+<p><strong>Session Capsules</strong> pack logs, bookmarks, filters, signals, and an optional <code>mapping.txt</code> into one <code>.logcaton</code> file. <strong>Agent Port</strong> serves the live log to AI coding assistants over MCP.</p>
 </td>
 </tr>
 </table>
 
-More screens on the [website](https://logcaton.com/).
+[Watch the feature demos](https://logcaton.com/#features) · [Filter by package](https://logcaton.com/guides/filter-logcat-by-package/) · [Read a crash log](https://logcaton.com/guides/android-crash-logcat/)
 
 ## All features
 
-- **Filter**: auto package filter · multi-field filters · `AND` `OR` `-exclude` · regex · jump to time
-- **Crashes**: 32+ signals plus custom ones · Crash Triage · Retrace · copy crash report
+- **Filter**: auto package filter · multi-field filters · `AND` `OR` `-exclude` · regex · Go to time
+- **Crashes**: 36 signals plus custom ones · Crash Triage · Retrace · copy crash report
 - **Read**: line detail (JSON, stack, XML, URL) · tag colors · bookmarks & notes · 1M-line sessions
 - **Device**: drag-and-drop install · launch / stop / uninstall · screenshots · text input · clipboard · performance monitor
 - **Files**: open any `adb logcat -v` format · save filtered or raw
 - **Share**: Session Capsules (one `.logcaton` file per investigation) · Agent Port (live logs for AI assistants over MCP)
-- **Look**: dark / light themes · show, hide or compact columns · English / Korean
+- **Look**: dark / light themes · show, hide or compact columns · English / Korean / Japanese / Simplified Chinese
 
 ## Install
 
@@ -91,7 +103,7 @@ Download the build for your OS from the **[website](https://logcaton.com/)** or 
 
 1. **Connect** a device with USB debugging on, or start an emulator. ADB is bundled.
 2. **Pick your app** in the package picker.
-3. **Follow the signals.** Click any highlight to jump to the line.
+3. **Follow the signals.** Click a crash marker on the minimap to jump to its log line.
 
 <sub>Installing `.aab` / `.apks` needs Java (JRE 8+). Viewing logs and installing `.apk` / `.xapk` don't.</sub>
 
