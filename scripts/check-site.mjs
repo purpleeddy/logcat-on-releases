@@ -20,6 +20,11 @@ const entries = [...xml.querySelectorAll('url')];
 const locations = entries.map(node => node.querySelector('loc').textContent);
 assert.deepEqual(locations.sort(), paths.map(path => base + path).sort(), 'sitemap URL inventory');
 const data = JSON.parse(await readFile(join(dist, 'releases.json'), 'utf8'));
+for (const { tag, sections } of data.releases) {
+  for (const { title, paragraphs } of sections) {
+    assert.ok(!paragraphs.includes('---'), tag + ' ' + title + ' contains a raw Markdown divider');
+  }
+}
 const allDownloads = data.releases.flatMap(release => Object.values(release.assets).flat().map(asset => asset.url)).sort();
 const sourceEnglish = await loadStrings('en');
 const files = new Set();

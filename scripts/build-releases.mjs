@@ -134,6 +134,11 @@ function parseBody(md) {
   };
 
   for (const line of String(md || '').replace(/\r\n/g, '\n').split('\n')) {
+    // 구분선은 문단만 나누고 섹션의 본문이나 목록에는 넣지 않는다.
+    if (/^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$/.test(line)) {
+      paraBreak = true;
+      continue;
+    }
     const h = line.match(/^(#{1,3})\s+(.+)$/);
     if (h) {
       open(h[2].trim(), h[1] === '###' ? categorize(h[2]) : 'other');
