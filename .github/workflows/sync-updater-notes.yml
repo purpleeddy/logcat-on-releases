@@ -1,0 +1,85 @@
+name: Sync updater notes
+
+# 릴리즈가 공개되는 순간, 릴리즈 본문을 latest.json 의 notes 에 그대로 복사한다.
+# 앱의 업데이트 창은 latest.json.notes 를, 릴리즈 페이지는 본문을 보여 준다.
+# 빌드(logcat-on release.yml) 뒤에 초안 본문을 고치면 둘이 어긋났다(v1.6.0).
+# 공개 시점의 본문을 정본으로 삼아 맞춘다. notes 말고는 한 글자도 바꾸지 않는다
+# (버전·URL·서명 그대로 — 업데이터 서명은 설치 파일에 걸려 있고 notes 는 대상이 아님).
+on:
+  release:
+    # deploy.yml 과 같은 이유로 `published` 만 구독한다(released 와 동시 발사).
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. v1.6.0"
+        required: true
+      dry_run:
+        description: "Only show the change, do not upload"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write # 자기 레포 릴리즈의 latest.json 교체
+
+concurrency:
+  group: sync-updater-notes-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy the release body into latest.json notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh release view "$TAG" --repo "$REPO" --json body,assets > release.json
+
+          if ! jq -e '.assets | any(.name == "latest.json")' release.json > /dev/null; then
+            echo "::notice::$TAG has no latest.json; nothing to sync."
+            exit 0
+          fi
+
+          # 웹 편집기는 CRLF 로 저장할 수 있다 → LF 로, 끝 공백은 제거.
+          jq -r '.body // ""' release.json | tr -d '\r' > body.md
+          if [ -z "$(tr -d '[:space:]' < body.md)" ]; then
+            echo "::warning::$TAG has an empty release body; keeping the existing notes."
+            exit 0
+          fi
+
+          mkdir -p old new
+          gh release download "$TAG" --repo "$REPO" --pattern latest.json --dir old
+          jq --rawfile n body.md '.notes = ($n | sub("\\s+$"; ""))' old/latest.json > new/latest.json
+
+          # 안전장치: notes 외의 필드가 하나라도 다르면 올리지 않는다.
+          if ! diff <(jq -S 'del(.notes)' old/latest.json) <(jq -S 'del(.notes)' new/latest.json); then
+            echo "::error::Fields other than notes changed; refusing to upload."
+            exit 1
+          fi
+
+          if [ "$(jq -r .notes old/latest.json)" = "$(jq -r .notes new/latest.json)" ]; then
+            echo "::notice::latest.json notes already match the release body."
+            exit 0
+          fi
+
+          echo "--- notes diff (old → release body) ---"
+          diff <(jq -r .notes old/latest.json) <(jq -r .notes new/latest.json) || true
+
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "::notice::Dry run: latest.json was not changed."
+            exit 0
+          fi
+
+          gh release upload "$TAG" new/latest.json --repo "$REPO" --clobber
+
+          # 올라간 파일을 다시 받아 확인.
+          mkdir -p check
+          gh release download "$TAG" --repo "$REPO" --pattern latest.json --dir check
+          cmp -s new/latest.json check/latest.json || { echo "::error::Uploaded latest.json does not match."; exit 1; }
+          echo "::notice::latest.json notes now match the $TAG release body."
