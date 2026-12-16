@@ -96,6 +96,7 @@ export const STRINGS = {
     'empty.body': '첫 버전이 공개되면 여기에서 다운로드할 수 있습니다.',
 
     'footer.role': 'LogcatOn 개발자',
+    'footer.coffee': 'Buy me a coffee — PurpleEddy에게 커피 한 잔 후원하기 (새 탭에서 열림)',
     'footer.reportBug': '버그 신고',
     'footer.requestFeature': '기능 제안',
     'footer.releaseNotes': '릴리스 노트',
@@ -197,6 +198,7 @@ export const STRINGS = {
     'empty.body': "We're preparing the first public release. Downloads will be here soon!",
 
     'footer.role': 'Maker of LogcatOn',
+    'footer.coffee': 'Buy me a coffee (opens in a new tab)',
     'footer.reportBug': 'Report a bug',
     'footer.requestFeature': 'Request a feature',
     'footer.releaseNotes': 'Release notes',
@@ -299,6 +301,7 @@ export const STRINGS = {
     'empty.body': '最初の公開リリースを準備しています。まもなくダウンロードを提供します！',
 
     'footer.role': 'LogcatOn 開発者',
+    'footer.coffee': 'Buy me a coffee — PurpleEddyにコーヒーをおごる（新しいタブで開きます）',
     'footer.reportBug': 'バグ報告',
     'footer.requestFeature': '機能リクエスト',
     'footer.releaseNotes': 'リリースノート',
@@ -397,6 +400,7 @@ export const STRINGS = {
     'empty.body': '我们正在准备首个公开版本，下载很快就会上线！',
 
     'footer.role': 'LogcatOn 作者',
+    'footer.coffee': 'Buy me a coffee — 请 PurpleEddy 喝杯咖啡（在新标签页中打开）',
     'footer.reportBug': '报告问题',
     'footer.requestFeature': '功能建议',
     'footer.releaseNotes': '发行说明',

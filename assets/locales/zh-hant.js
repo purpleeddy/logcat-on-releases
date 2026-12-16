@@ -90,6 +90,7 @@ export default {
   'empty.body': '我們正在準備第一個公開版本，很快就能在這裡下載。',
 
   'footer.role': 'LogcatOn 開發者',
+  'footer.coffee': 'Buy me a coffee — 請 PurpleEddy 喝杯咖啡（在新分頁開啟）',
   'footer.reportBug': '回報錯誤',
   'footer.requestFeature': '提出功能建議',
   'footer.releaseNotes': '版本資訊',

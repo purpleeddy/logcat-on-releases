@@ -114,6 +114,8 @@ The source code is private, so **this repository is LogcatOn's official issue tr
 - 🐛 [Report a bug](https://github.com/purpleeddy/logcat-on-releases/issues/new?template=bug_report.yml) with your OS, LogcatOn version and steps to reproduce
 - 💡 [Request a feature](https://github.com/purpleeddy/logcat-on-releases/issues/new?template=feature_request.yml)
 
+If LogcatOn has helped you track down a bug, you can [buy me a coffee](https://buymeacoffee.com/purpleeddy).
+
 ## License
 
 Free for personal and commercial use. LogcatOn is closed-source and distributed under a proprietary EULA, which doesn't allow redistribution, resale or reverse engineering. See [LICENSE](LICENSE).

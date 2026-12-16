@@ -90,6 +90,7 @@ export default {
   'empty.body': 'हम पहली सार्वजनिक रिलीज़ तैयार कर रहे हैं। डाउनलोड जल्द ही यहाँ उपलब्ध होंगे।',
 
   'footer.role': 'LogcatOn के डेवलपर',
+  'footer.coffee': 'Buy me a coffee — PurpleEddy को एक कॉफ़ी पिलाएँ (नए टैब में खुलेगा)',
   'footer.reportBug': 'बग की रिपोर्ट करें',
   'footer.requestFeature': 'नए फ़ीचर का सुझाव दें',
   'footer.releaseNotes': 'रिलीज़ नोट्स',

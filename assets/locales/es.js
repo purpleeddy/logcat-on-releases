@@ -90,6 +90,7 @@ export default {
   'empty.body': 'Estamos preparando la primera versión pública. Pronto podrás descargarla aquí.',
 
   'footer.role': 'Desarrollo de LogcatOn',
+  'footer.coffee': 'Buy me a coffee — Invitar a PurpleEddy a un café (se abre en una pestaña nueva)',
   'footer.reportBug': 'Notificar un error',
   'footer.requestFeature': 'Sugerir una función',
   'footer.releaseNotes': 'Notas de la versión',

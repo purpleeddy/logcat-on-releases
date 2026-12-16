@@ -90,6 +90,7 @@ export default {
   'empty.body': 'Kami sedang menyiapkan rilis publik pertama. File unduhan akan segera tersedia di sini.',
 
   'footer.role': 'Pengembang LogcatOn',
+  'footer.coffee': 'Buy me a coffee — Traktir PurpleEddy kopi (terbuka di tab baru)',
   'footer.reportBug': 'Laporkan bug',
   'footer.requestFeature': 'Usulkan fitur',
   'footer.releaseNotes': 'Catatan rilis',

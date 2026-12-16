@@ -90,6 +90,7 @@ export default {
   'empty.body': 'نجهّز أول إصدار عام. ستجد ملفات التنزيل هنا قريبًا.',
 
   'footer.role': 'مطوّر LogcatOn',
+  'footer.coffee': 'Buy me a coffee — ادعم PurpleEddy بفنجان قهوة (يفتح في علامة تبويب جديدة)',
   'footer.reportBug': 'الإبلاغ عن خلل',
   'footer.requestFeature': 'اقتراح ميزة',
   'footer.releaseNotes': 'ملاحظات الإصدار',
