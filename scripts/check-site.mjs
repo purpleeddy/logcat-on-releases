@@ -64,6 +64,9 @@ for (const page of published) {
     } else files.add(target.pathname);
   }
   if (!page.tag) continue;
+  const support = doc.querySelector('footer #support a.coffee');
+  assert.equal(support?.getAttribute('href'), 'https://buymeacoffee.com/purpleeddy', tag + ' support link');
+  assert.equal(support.getAttribute('target'), '_blank', tag + ' support link target');
   const strings = await loadStrings(page.id);
   assert.deepEqual(Object.keys(strings).sort(), Object.keys(sourceEnglish).sort(), tag + ' complete dictionary');
   for (const [name, str] of Object.entries(strings)) {

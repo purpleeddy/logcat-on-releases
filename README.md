@@ -132,7 +132,7 @@ Bundled open-source components (Android platform-tools/adb, aapt2, bundletool, f
 This repository is the public release hub + website for LogcatOn:
 
 - **Releases** are published here by the private source repo's CI (tag push → multi-platform build → draft release with assets → manual publish).
-- **Website**. GitHub Actions builds translated homepages, debugging guides, release downloads and the sitemap into `dist/`. Scheduled builds refresh counters every six hours. Content deployments notify IndexNow. The app updater uses GitHub Releases.
+- **Website**. GitHub Actions builds translated homepages, debugging guides, release downloads and the sitemap into `dist/`. Release events trigger `Deploy Pages`, then `Publish website` builds the current `main` branch. Keep the `github-pages` environment restricted to `main` so older tags cannot overwrite the site. Scheduled builds refresh counters every six hours. Content deployments notify IndexNow. The app updater uses GitHub Releases.
 - **Local preview**. Run `npm ci`, `npm run build` and `npm run check:site`, then `python3 -m http.server 8000 --directory dist`. An authenticated `GITHUB_TOKEN` is optional for local release builds.
 - **Search verification**. The build places the repository variables `NAVER_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` in the homepage when set. Use the verification values supplied by the respective webmaster accounts. The Google domain property uses DNS verification.
 - `LICENSE` and `THIRD-PARTY-NOTICES.md` are mirrored from the source repo — re-sync when they change there.

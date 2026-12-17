@@ -1,95 +1,16 @@
 name: Deploy Pages
 
-# 릴리즈가 이 레포에 publish/edit/delete 될 때마다(logcat-on CI 가 등록) +
-# main push 시 페이지를 다시 빌드해 GitHub Pages 로 배포한다.
-# 사전 조건(1회): Settings → Pages → Source = "GitHub Actions".
+# 기존 태그에서도 실행되는 워크플로 이름을 유지한다. 태그에 고정된 코드로
+# 사이트를 배포하지 않도록 실제 빌드는 main의 publish-site.yml에서 실행한다.
 on:
   release:
-    # `published` 하나로 일반·프리릴리즈 publish 모두 커버된다.
-    # `released`/`prereleased` 는 `published` 와 동시에 발사돼 run 이 2개
-    # 생기고, concurrency(pages) 충돌로 deploy 가 죽는 레이스를 만들었음
-    # (v1.0.0 첫 릴리즈에서 실제 발생) — 구독하지 않는다.
     types: [published, unpublished, edited, deleted]
-  push:
-    branches: [main]
-  # 6시간마다 재빌드 — 다운로드 수는 클라이언트에서 갱신할 방법이 없다(GitHub API
-  # 비인증 레이트 리밋·응답 크기). 빌드 주기가 그대로 지표의 지연 상한이 된다.
-  # 공개 GitHub Star 수와 관리용 방문수 스냅샷도 같은 주기로 갱신한다.
-  schedule:
-    - cron: '0 */6 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: read   # 자기 레포 릴리즈 조회 (기본 GITHUB_TOKEN 으로 충분)
-  pages: write     # deploy-pages
-  id-token: write  # deploy-pages OIDC
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
+permissions: {}
 
 jobs:
-  build:
-    outputs:
-      urls: ${{ steps.changes.outputs.urls }}
+  refresh:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - run: npm ci --ignore-scripts
-
-      - name: Build localized website
-        run: npm run build
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NAVER_SITE_VERIFICATION: ${{ vars.NAVER_SITE_VERIFICATION }}
-          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
-
-      - name: Validate search metadata and links
-        run: npm run check:site
-
-      - name: Identify changed search pages
-        id: changes
-        if: github.event_name != 'schedule'
-        run: node scripts/search-changes.mjs
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-
-  # Statistics refresh every six hours. Notify search engines on content deployments.
-  indexnow:
-    if: github.event_name != 'schedule' && needs.build.outputs.urls != '[]'
-    needs: [build, deploy]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Notify IndexNow
-        env:
-          URLS: ${{ needs.build.outputs.urls }}
-        run: |
-          jq -nc --argjson urls "$URLS" '{
-            host: "logcaton.com",
-            key: "bd7f09c5510dff62fcf2a0addf3aa865",
-            keyLocation: "https://logcaton.com/bd7f09c5510dff62fcf2a0addf3aa865.txt",
-            urlList: $urls
-          }' | curl --silent --show-error --fail-with-body --retry 2 \
-            -H 'Content-Type: application/json; charset=utf-8' --data-binary @- \
-            -w '\nIndexNow HTTP %{http_code}\n' https://api.indexnow.org/indexnow
+      - run: echo "Website refresh requested. Follow Publish website for deployment."
