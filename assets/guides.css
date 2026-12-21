@@ -102,7 +102,7 @@ figcaption { margin-top: .5rem; font-size: .86rem; line-height: 1.5; color: var(
 figcaption a { white-space: nowrap; }
 .article-footer { justify-content: space-between; gap: 1.5rem; margin-top: 3rem; padding-block: 1.65rem 2.65rem; border-top: 1px solid var(--rule); }
 .article-footer nav { min-width: 0; }
-.article-footer nav a { font-weight: 650; }
+.article-footer nav a { display: block; width: fit-content; font-weight: 650; padding-block: .25rem; }
 
 @media (max-width: 48rem) {
   .reading-layout { grid-template-areas: 'toc' 'instructions'; grid-template-columns: minmax(0, 1fr); gap: 2rem; }

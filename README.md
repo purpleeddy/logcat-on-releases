@@ -101,6 +101,8 @@ Download the build for your OS from the **[website](https://logcaton.com/)** or 
 
 ### Getting started
 
+[View Android logs without Android Studio](https://logcaton.com/guides/logcat-without-android-studio/) · [Open a saved logcat file](https://logcaton.com/guides/open-logcat-file/)
+
 1. **Connect** a device with USB debugging on, or start an emulator. ADB is bundled.
 2. **Pick your app** in the package picker.
 3. **Follow the signals.** Click a crash marker on the minimap to jump to its log line.

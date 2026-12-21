@@ -9,7 +9,7 @@ const labels = {
   en: {
     home: '/', name: 'English', locale: 'en_US', skip: 'Skip to guide',
     menu: 'Site navigation', download: 'Download', downloadApp: 'Download LogcatOn',
-    guides: 'Android logcat guides', contents: 'On this page', related: 'Related guide',
+    guides: 'Android logcat guides', contents: 'On this page', related: 'Related guides',
     fullImage: 'View full-size image',
   },
   ko: {
@@ -82,7 +82,114 @@ const cause = `Caused by: java.lang.IllegalArgumentException: Coupon code is bla
     at com.example.brew.CouponValidator.check(CouponValidator.kt:27)
     at com.example.brew.CheckoutScreen.applyCoupon(CheckoutScreen.kt:48)`;
 
+const paymentSample = '/assets/guides/payment-retry.txt';
+const searchImage = {
+  path: '/assets/features/search.webp', width: 1600, height: 1000,
+  alt: {
+    en: 'A logcat search for declined OR timeout in LogcatOn.',
+    ko: 'LogcatOn에서 declined OR timeout으로 로그를 검색한 화면.',
+  },
+};
+
+function searchDemo(lang) {
+  return `<figure>
+    <video controls muted playsinline preload="none" poster="${searchImage.path}" width="1600" height="1000"
+      aria-labelledby="search-caption" src="/video/search.mp4"></video>
+    <figcaption id="search-caption">${lang === 'ko'
+      ? '검색과 JSON 상세 보기 사용법을 보여주는 11초 무음 영상입니다. 영상 속 데이터는 실습 파일과 다릅니다.'
+      : 'Search and inspect JSON in LogcatOn. This 11-second silent demo uses a different log from the exercise.'}</figcaption>
+  </figure>`;
+}
+
 const topics = [
+  {
+    slug: 'logcat-without-android-studio', image: pickerImage,
+    en: {
+      title: 'View Android logs without Android Studio',
+      description: 'Connect a phone over USB, authorize ADB, filter live logcat by app and save the log for a bug report on Mac, Windows or Linux.',
+      intro: 'If you can reproduce a bug on your phone, you can capture the logs without opening a project. LogcatOn includes ADB, so you don’t need to install Android Studio or the Android SDK.',
+      sections: [
+        { id: 'connect', heading: 'Connect your phone over USB', body: `
+          <ol>
+            <li><a href="/#download">Download LogcatOn</a> for your computer and open it.</li>
+            <li>On your phone, turn on <strong>USB debugging</strong> in <strong>Developer options</strong>. If the menu is hidden, follow <a href="https://developer.android.com/studio/debug/dev-options#enable">Android’s instructions for enabling it</a>.</li>
+            <li>Unlock the phone and connect it with a USB data cable. If the phone asks whether to allow USB debugging, approve the request only for a computer you trust.</li>
+            <li>In <strong>Devices</strong>, select your phone. If the device is marked <strong>unauthorized</strong>, check the phone for the prompt. If the phone is missing entirely, try another data cable or USB port.</li>
+          </ol>` },
+        { id: 'live', heading: 'Check that the log is live', body: `
+          <p>Open your app on the phone. Under <strong>App package</strong>, search for its package name and select it. Check the name next to your device in the top bar.</p>
+          ${screenshot(pickerImage, 'In this example the selected app is com.example.brew. Choose the package installed on your phone.', 'en')}
+          <p>Note the time and repeat the action that triggers the bug. Look for new rows at that time. If nothing appears, clear the app selection and check whether other processes are logging. If they are, check the package name, log level and any filters you entered.</p>
+          <p>If messages stop after a restart, <a href="/guides/filter-logcat-by-package/">check for a stale PID filter</a>.</p>` },
+        { id: 'save', heading: 'Save the evidence', body: `
+          <p>In <strong>Files</strong>, choose <strong>Save filtered</strong> for just the matching rows. Use <strong>Save raw</strong> if the developer also needs surrounding system messages. Check the file for tokens and personal information before sharing it.</p>
+          <p>Include the time you reproduced the issue and the action you took. The recipient can <a href="/guides/open-logcat-file/">open the saved file without your phone</a>.</p>` },
+      ],
+    },
+    ko: {
+      title: 'Android Studio 없이 안드로이드 실시간 로그 보기',
+      description: 'Mac, Windows, Linux에서 USB로 연결한 휴대전화의 로그를 확인하고, 오류가 발생한 앱의 로그만 골라 파일로 저장하는 방법입니다.',
+      intro: '휴대전화에서 오류를 재현할 수 있다면 소스 코드가 없어도 로그를 수집할 수 있습니다. LogcatOn에 ADB가 포함되어 있어 Android Studio나 Android SDK를 따로 설치할 필요가 없습니다.',
+      sections: [
+        { id: 'connect', heading: 'USB로 휴대전화 연결하기', body: `
+          <ol>
+            <li>컴퓨터에 맞는 <a href="/ko/#download">LogcatOn을 내려받아</a> 실행하세요.</li>
+            <li>휴대전화의 <strong>개발자 옵션</strong>에서 <strong>USB 디버깅</strong>을 켜세요. 메뉴가 보이지 않으면 <a href="https://developer.android.com/studio/debug/dev-options?hl=ko#enable">개발자 옵션을 켜는 방법</a>을 참고하세요.</li>
+            <li>잠금을 풀고 데이터 전송이 가능한 USB 케이블로 연결하세요. USB 디버깅 허용 창이 나타나면 신뢰하는 컴퓨터인지 확인한 뒤 허용하세요.</li>
+            <li>LogcatOn의 <strong>디바이스</strong>에서 휴대전화를 선택하세요. <strong>인증 필요</strong>라고 나오면 휴대전화에서 허용 창을 확인하세요. 목록에 기기가 없다면 케이블이나 USB 포트를 바꿔 보세요.</li>
+          </ol>` },
+        { id: 'live', heading: '지금 실행한 동작의 로그 찾기', body: `
+          <p>휴대전화에서 앱을 여세요. LogcatOn의 <strong>앱 패키지</strong>에서 패키지 이름을 검색해 선택하고 상단의 기기 이름 옆에 표시되는지 확인하세요.</p>
+          ${screenshot(pickerImage, '예제 앱의 패키지 이름은 com.example.brew입니다. 테스트할 앱의 패키지를 선택하세요.', 'ko')}
+          <p>시각을 메모하고 오류가 나는 동작을 다시 해 보세요. 그 시각의 로그가 없다면 앱 선택을 해제해 다른 프로세스의 로그가 들어오는지 확인하세요. 다른 로그가 보인다면 패키지 이름과 로그 레벨, 직접 입력한 필터를 확인하세요.</p>
+          <p>앱을 다시 시작한 뒤부터 로그가 끊겼다면 <a href="/ko/guides/filter-logcat-by-package/">이전 PID가 필터에 남아 있는지 확인하세요</a>.</p>` },
+        { id: 'save', heading: '개발자에게 전달할 로그 저장하기', body: `
+          <p><strong>파일 → 필터 결과 저장</strong>을 누르면 조건에 맞는 로그만 저장됩니다. 오류 전후의 시스템 메시지도 필요하다면 <strong>원본 저장</strong>을 선택하세요. 파일을 공유하기 전에 인증 토큰과 개인정보가 있는지 확인하세요.</p>
+          <p>문제가 발생한 시각과 직전에 한 동작을 함께 알려 주세요. 개발자는 <a href="/ko/guides/open-logcat-file/">기기 없이도 파일을 열어</a> 해당 시각을 확인할 수 있습니다.</p>` },
+      ],
+    },
+  },
+  {
+    slug: 'open-logcat-file', image: searchImage,
+    en: {
+      title: 'Open a saved logcat file without an Android device',
+      description: 'Open a .txt or .log file in LogcatOn, search messages and inspect JSON. Try a seven-line Android log to see whether a payment retry succeeded.',
+      intro: 'A tester sent you a log with a declined payment and a timeout. Did the customer’s next attempt go through? You can check the file on your computer without connecting the phone.',
+      sections: [
+        { id: 'open', heading: 'Open the text file', body: `
+          <p><a href="${paymentSample}" download>Download the sample logcat file (.txt)</a>. In <a href="/#download">LogcatOn</a>, select <strong>Files → Open log</strong> and choose the file. The sample contains seven log entries. Clear any filters before you start.</p>
+          <p>If you have your own <code>.log</code> or <code>.txt</code> file, open it the same way. The sample uses the Android <code>threadtime</code> format. Each row includes a date, time, process ID, thread ID, priority, tag and message.</p>
+          ${codeBlock('12-01 14:22:10.071  7146  7202 W MenuSync: timeout fetching menu')}` },
+        { id: 'search', heading: 'Separate the two warnings', body: `
+          <p>Enter <code>declined OR timeout</code> in the message filter with regex off. Two warnings match. Check the tags. <code>Payment</code> reports the declined card, while <code>MenuSync</code> timed out fetching the menu.</p>
+          <p>Double-click the <code>Payment</code> row to inspect the JSON. The order is <code>BR-274</code>. The field <code>"retry":true</code> alone doesn’t tell you whether the next attempt succeeded.</p>
+          ${searchDemo('en')}` },
+        { id: 'verify', heading: 'Follow the order number', body: `
+          <p>Replace the filter with <code>BR-274</code>. Five rows match. At <code>14:22:12.110</code> the second attempt uses a wallet. The next two entries show authorization and order confirmation.</p>
+          ${codeBlock('14:22:12.411  Payment    {"order":"BR-274","status":"authorized","method":"wallet"}\n14:22:12.690  BrewOrder  order=BR-274 confirmed')}
+          <p>The retry succeeded. Filtering only for warnings would have hidden both of these informational messages. If a file ends at the warning, ask for the raw log covering the next attempt.</p>` },
+      ],
+    },
+    ko: {
+      title: '기기 없이 저장된 로그캣 파일 열기',
+      description: 'LogcatOn에서 안드로이드 .txt 또는 .log 파일을 열고 JSON을 확인하세요. 예제 로그 7줄에서 결제 재시도 결과를 찾습니다.',
+      intro: '테스터가 보낸 로그에 카드 결제 거절과 타임아웃이 연달아 찍혔습니다. 두 번째 결제는 성공했을까요? 테스트에 쓴 휴대전화 없이 파일만으로 확인해 봅니다.',
+      sections: [
+        { id: 'open', heading: '텍스트 파일 열기', body: `
+          <p><a href="${paymentSample}" download>예제 로그캣 파일(.txt)</a>을 내려받으세요. <a href="/ko/#download">LogcatOn</a>에서 <strong>파일 → 로그 열기</strong>를 누르고 예제 파일을 선택하세요. 기존 필터를 해제하면 로그 7줄이 보입니다.</p>
+          <p>전달받은 <code>.log</code>나 <code>.txt</code> 파일도 같은 방법으로 열 수 있습니다. 예제는 안드로이드의 <code>threadtime</code> 형식입니다. 날짜, 시각, 프로세스 ID, 스레드 ID, 로그 레벨, 태그, 메시지 순으로 읽으세요.</p>
+          ${codeBlock('12-01 14:22:10.071  7146  7202 W MenuSync: timeout fetching menu')}` },
+        { id: 'search', heading: '두 경고가 같은 문제인지 확인하기', body: `
+          <p>정규식을 끄고 메시지 필터에 <code>declined OR timeout</code>을 입력하세요. 두 줄이 남습니다. 태그를 보면 카드 결제 거절을 기록한 쪽은 <code>Payment</code>이고, 타임아웃은 <code>MenuSync</code>가 메뉴를 가져오다가 발생했습니다.</p>
+          <p><code>Payment</code> 줄을 더블클릭해 JSON을 열어 보세요. 주문 번호는 <code>BR-274</code>입니다. <code>"retry":true</code>만으로는 재시도 결과를 알 수 없습니다.</p>
+          ${searchDemo('ko')}` },
+        { id: 'verify', heading: '주문 번호로 재시도 결과 확인하기', body: `
+          <p>메시지 필터를 <code>BR-274</code>로 바꾸면 다섯 줄이 남습니다. <code>14:22:12.110</code>에 두 번째 결제 수단으로 전자 지갑을 선택했고, 다음 두 줄에 결제 승인과 주문 확정이 기록됐습니다.</p>
+          ${codeBlock('14:22:12.411  Payment    {"order":"BR-274","status":"authorized","method":"wallet"}\n14:22:12.690  BrewOrder  order=BR-274 confirmed')}
+          <p>두 번째 결제는 성공했습니다. 경고 레벨만 보면 이 두 줄은 정보 레벨이라 보이지 않습니다. 받은 파일이 경고에서 끝난다면 재시도 시점까지 포함한 원본 로그를 요청하세요.</p>` },
+      ],
+    },
+  },
   {
     slug: 'filter-logcat-by-package', image: pickerImage,
     en: {

@@ -5,8 +5,8 @@
 
 export const STRINGS = {
   ko: {
-    'meta.title': 'LogcatOn | 안드로이드 로그캣 뷰어 · 무료 다운로드',
-    'meta.description': '앱을 재시작해도 해당 앱의 로그만 보세요. 미니맵에서 크래시와 ANR을 클릭하면 해당 줄로 바로 이동합니다. macOS·Windows·Linux용 무료 로그캣 뷰어.',
+    'meta.title': '안드로이드 로그캣 뷰어 – Mac, Windows, Linux | LogcatOn',
+    'meta.description': 'Android Studio 없이 실시간 로그를 보거나 저장된 로그캣 파일을 여세요. 무료 안드로이드 로그캣 뷰어 LogcatOn에서 앱별로 로그를 걸러 보고 크래시가 발생한 줄로 바로 이동할 수 있습니다.',
 
     'nav.download': '다운로드',
     'nav.language': '언어 선택',
@@ -16,7 +16,7 @@ export const STRINGS = {
 
     'hero.badge': '{tag} · macOS · Windows · Linux',
     'hero.heading': '내 앱의 로그만.<br><em>크래시가 난 줄</em>로<br>바로 이동.',
-    'hero.lede': 'LogcatOn은 무료 데스크톱 안드로이드 로그캣 뷰어입니다. USB 디버깅을 켠 기기나 에뮬레이터를 연결하고 앱을 고르세요. 앱을 재시작해도 필터가 유지되고, 크래시와 ANR은 미니맵에서 바로 찾을 수 있습니다.',
+    'hero.lede': 'LogcatOn은 무료 안드로이드 로그캣 뷰어입니다. 기기를 연결해 앱별로 로그를 보거나 저장한 로그 파일을 여세요. 미니맵에서 크래시나 ANR을 클릭하면 해당 줄로 이동합니다.',
     'hero.meta': '무료 · 계정 필요 없음 · <b>{size}</b>',
 
     'details.hint': '도구를 선택하면 사용 예시를 크게 볼 수 있습니다.',
@@ -103,8 +103,8 @@ export const STRINGS = {
   },
 
   en: {
-    'meta.title': 'LogcatOn | Free Android Logcat Viewer',
-    'meta.description': 'Follow one Android app’s logs across restarts and jump straight to crashes and ANRs. Free desktop logcat viewer for macOS, Windows, and Linux.',
+    'meta.title': 'Android Logcat Viewer for Mac, Windows & Linux | LogcatOn',
+    'meta.description': 'View live Android logs or open a saved logcat file without Android Studio. Filter by app and jump to the crash from the minimap. Free for Mac, Windows and Linux.',
 
     'nav.download': 'Download',
     'nav.language': 'Select language',
@@ -114,7 +114,7 @@ export const STRINGS = {
 
     'hero.badge': '{tag} · macOS · Windows · Linux',
     'hero.heading': 'Follow your app.<br>Jump to <em>the crash.</em>',
-    'hero.lede': 'LogcatOn is a free desktop Android logcat viewer. Connect a device or emulator and pick an app. Its logs stay in view across restarts, and one click on the minimap takes you to a crash or ANR.',
+    'hero.lede': 'LogcatOn is a free Android logcat viewer. Follow one app’s logs across restarts or open a saved log file. Click a crash or ANR on the minimap to jump to that line.',
     'hero.meta': 'Free · No account needed · <b>{size}</b>',
 
     'details.hint': 'Select a tool to see a larger example.',
